@@ -1,0 +1,161 @@
+\begin{thebibliography}{23}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Mouret and Clune(2015)]{mouret2015illuminating}
+Jean-Baptiste Mouret and Jeff Clune.
+\newblock Illuminating search spaces by mapping elites.
+\newblock \emph{arXiv preprint arXiv:1504.04909}, 2015.
+
+\bibitem[Novikov et~al.(2025)Novikov, V{\~u}, Eisenberger, Dupont, Huang,
+  Wagner, Shirobokov, Kozlovskii, Ruiz, Mehrabian, Kumar, See, Chaudhuri,
+  Holland, Davies, Nowozin, Kohli, and Balog]{novikov2025alphaevolve}
+Alexander Novikov, Ng{\^a}n V{\~u}, Marvin Eisenberger, Emilien Dupont, Po-Sen
+  Huang, Adam~Zsolt Wagner, Sergey Shirobokov, Borislav Kozlovskii, Francisco
+  J.~R. Ruiz, Abbas Mehrabian, M.~Pawan Kumar, Abigail See, Swarat Chaudhuri,
+  George Holland, Alex Davies, Sebastian Nowozin, Pushmeet Kohli, and Matej
+  Balog.
+\newblock {AlphaEvolve}: A coding agent for scientific and algorithmic
+  discovery.
+\newblock \emph{arXiv preprint arXiv:2506.13131}, 2025.
+
+\bibitem[Sharma(2025)]{sharma2025openevolve}
+Asankhaya Sharma.
+\newblock {OpenEvolve}: An open-source evolutionary coding agent.
+\newblock GitHub repository,
+  \url{https://github.com/algorithmicsuperintelligence/openevolve}, 2025.
+
+\bibitem[Lange et~al.(2025)Lange, Imajuku, and Cetin]{lange2025shinkaevolve}
+Robert~Tjarko Lange, Yuki Imajuku, and Edoardo Cetin.
+\newblock {ShinkaEvolve}: Towards open-ended and sample-efficient program
+  evolution.
+\newblock \emph{arXiv preprint arXiv:2509.19349}, 2025.
+\newblock Accepted at ICLR 2026.
+
+\bibitem[Kravatskiy et~al.(2026)Kravatskiy, Khrulkov, and
+  Oseledets]{kravatskiy2026improvevolve}
+Alexey Kravatskiy, Valentin Khrulkov, and Ivan Oseledets.
+\newblock {ImprovEvolve}: Basin-hopping meets llm-guided evolutionary search.
+\newblock \emph{arXiv preprint arXiv:2602.10233}, 2026.
+
+\bibitem[Tam et~al.(2026)Tam, Nguyen, Zheng, Mo, Li, Xie, Tang, Ho, Song, Wong,
+  and See]{tam2026mlevolver}
+Kelvin Kiu-Wai Tam, Newt Hue-Nam~K. Nguyen, Tianshi Zheng, Yunxiang Mo, Weihan
+  Li, Zhongwei Xie, Chiu~Yeung Tang, Jui-Yu Ho, Yangqiu Song, Ginny~Y. Wong,
+  and Simon See.
+\newblock Demystifying the autoresearch harness: How context and skills shape
+  self-evolving agents.
+\newblock \emph{arXiv preprint arXiv:2611.28244}, 2026.
+
+\bibitem[Jiang and Karniadakis(2026)]{jiang2026swarmevolve}
+Qile Jiang and George~Em Karniadakis.
+\newblock {SwarmEvolve}: Latent agent swarms for evolutionary discovery and
+  optimization.
+\newblock \emph{arXiv preprint arXiv:2611.08483}, 2026.
+
+\bibitem[Bailey and de~Prado(2014)]{bailey2014deflated}
+David~H. Bailey and Marcos~L{\'o}pez de~Prado.
+\newblock The deflated sharpe ratio: Correcting for selection bias, backtest
+  overfitting, and non-normality.
+\newblock \emph{Journal of Portfolio Management}, 40\penalty0 (5):\penalty0
+  94--107, 2014.
+\newblock \doi{10.3905/jpm.2014.40.5.094}.
+
+\bibitem[Bailey et~al.(2014)Bailey, Borwein, de~Prado, and
+  Zhu]{bailey2014pseudo}
+David~H. Bailey, Jonathan~M. Borwein, Marcos~L{\'o}pez de~Prado, and Qiji~Jim
+  Zhu.
+\newblock Pseudo-mathematics and financial charlatanism: The effects of
+  backtest overfitting on out-of-sample performance.
+\newblock \emph{Notices of the American Mathematical Society}, 61\penalty0
+  (5):\penalty0 458--471, 2014.
+
+\bibitem[de~Prado(2018)]{lopezdeprado2018advances}
+Marcos~L{\'o}pez de~Prado.
+\newblock \emph{Advances in Financial Machine Learning}.
+\newblock Wiley, 2018.
+\newblock ISBN 978-1-119-48208-6.
+
+\bibitem[Yun et~al.(2025)Yun, Lee, and Jeon]{yun2025quantevolve}
+Junhyeog Yun, Hyoun~Jun Lee, and Insu Jeon.
+\newblock {QuantEvolve}: Automating quantitative strategy discovery through
+  multi-agent evolutionary framework.
+\newblock \emph{arXiv preprint arXiv:2510.18569}, 2025.
+\newblock ACM ICAIF 2025 AI4F Workshop.
+
+\bibitem[Li et~al.(2026)Li, Zang, and M{\"u}nchmeyer]{li2026madevolve_cosmo}
+Tianyi Li, Shihui Zang, and Moritz M{\"u}nchmeyer.
+\newblock {MadEvolve}: Evolutionary optimization of cosmological algorithms
+  with large language models.
+\newblock \emph{arXiv preprint arXiv:2602.15951}, 2026.
+
+\bibitem[Kvasiuk et~al.(2026)Kvasiuk, Li, Colegrove, and
+  M{\"u}nchmeyer]{kvasiuk2026madevolve_trading}
+Yurii Kvasiuk, Tianyi Li, Owen Colegrove, and Moritz M{\"u}nchmeyer.
+\newblock {MadEvolve}: Evolutionary optimization of trading systems with large
+  language models.
+\newblock \emph{arXiv preprint arXiv:2605.23007}, 2026.
+
+\bibitem[Pierret(2026{\natexlab{a}})]{pierret2026suite}
+Fabien Pierret.
+\newblock Post-selection overfitting, llm evaluation loopholes, and minimax
+  auditing suite (v1.0.0), 2026{\natexlab{a}}.
+
+\bibitem[Pierret(2026{\natexlab{b}})]{pierret2026qdsr}
+Fabien Pierret.
+\newblock The quantum overfitting amplification theorem and heavy-tail
+  quantum-adjusted deflated sharpe ratio ($\mathrm{Q\text{-}DSR}_\nu$),
+  2026{\natexlab{b}}.
+
+\bibitem[Pierret(2026{\natexlab{c}})]{pierret2026cbd}
+Fabien Pierret.
+\newblock Contextuality--signaling dichotomy in autoregressive large language
+  models and the abstention evaluation loophole, 2026{\natexlab{c}}.
+
+\bibitem[Pierret(2026{\natexlab{d}})]{pierret2026sips}
+Fabien Pierret.
+\newblock Minimax impossibility of linear post-selection auditors
+  ($\mathrm{SIPS}_\infty$) and analytical coupling between welch superposition
+  and membership inference, 2026{\natexlab{d}}.
+
+\bibitem[Slepian(1962)]{slepian1962one}
+David Slepian.
+\newblock The one-sided barrier problem for gaussian noise.
+\newblock \emph{Bell System Technical Journal}, 41\penalty0 (2):\penalty0
+  463--501, 1962.
+
+\bibitem[Embrechts et~al.(1997)Embrechts, Kl{\"u}ppelberg, and
+  Mikosch]{embrechts1997modelling}
+Paul Embrechts, Claudia Kl{\"u}ppelberg, and Thomas Mikosch.
+\newblock \emph{Modelling Extremal Events for Insurance and Finance}.
+\newblock Springer, 1997.
+
+\bibitem[Russo and Zou(2016)]{russo2016controlling}
+Daniel Russo and James Zou.
+\newblock Controlling bias in adaptive data analysis using information theory.
+\newblock In \emph{Proceedings of the 19th International Conference on
+  Artificial Intelligence and Statistics (AISTATS)}, pages 1232--1240, 2016.
+
+\bibitem[Dwork et~al.(2015)Dwork, Feldman, Hardt, Pitassi, Reingold, and
+  Roth]{dwork2015reusable}
+Cynthia Dwork, Vitaly Feldman, Moritz Hardt, Toniann Pitassi, Omer Reingold,
+  and Aaron Roth.
+\newblock The reusable holdout: Preserving validity in adaptive data analysis.
+\newblock \emph{Science}, 349\penalty0 (6248):\penalty0 636--638, 2015.
+\newblock \doi{10.1126/science.aaa9375}.
+
+\bibitem[Manski(1990)]{manski1990nonparametric}
+Charles~F. Manski.
+\newblock Nonparametric bounds on treatment effects.
+\newblock \emph{American Economic Review}, 80\penalty0 (2):\penalty0 319--323,
+  1990.
+
+\bibitem[Rosenbaum(2002)]{rosenbaum2002observational}
+Paul~R. Rosenbaum.
+\newblock \emph{Observational Studies}.
+\newblock Springer, 2nd edition, 2002.
+
+\end{thebibliography}

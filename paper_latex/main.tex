@@ -1,0 +1,379 @@
+% !TEX program = xelatex
+% ============================================================================
+% Paper 4 (CERN Zenodo DOI #5) — Camera-ready LaTeX source (2-column format)
+% Dual-engine compatible: compiles cleanly with BOTH tectonic (XeTeX) and
+% pdflatex (arXiv submission pipeline).
+% ============================================================================
+\documentclass[10pt,twocolumn,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \defaultfontfeatures{Ligatures=TeX}
+\fi
+
+\usepackage[english]{babel}
+\usepackage[margin=1.65cm,top=1.65cm,bottom=1.75cm,columnsep=0.60cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{flafter}
+\usepackage[
+  colorlinks=true,
+  linkcolor=egblue,
+  citecolor=egblue,
+  urlcolor=egblue,
+  pdftitle={Genealogical Overfitting in Evolutionary LLM Search: Exact Heavy-Tail Ratchet Laws for MAP-Elites and Certified Minimax Control via EvolveGuard},
+  pdfauthor={Fabien Pierret}
+]{hyperref}
+
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\UrlOrds}
+\makeatother
+
+\definecolor{egblue}{HTML}{1B3B6F}
+\definecolor{egteal}{HTML}{0E8A78}
+\definecolor{egred}{HTML}{C93B2B}
+
+\captionsetup{font=small,labelfont={bf,color=egblue},labelsep=period}
+\emergencystretch=1.8em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}[theorem]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[theorem]
+
+\newcommand{\QDSR}{\mathrm{Q\text{-}DSR}}
+\newcommand{\DSR}{\mathrm{DSR}}
+\newcommand{\SIPS}{\mathrm{SIPS}}
+\newcommand{\FPR}{\mathrm{FPR}}
+\newcommand{\SR}{\mathrm{SR}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Mevo}{M_{\mathrm{eff}}^{\mathrm{evo}}}
+\newcommand{\Mgen}{M_{\mathrm{gen}}}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{egblue}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{egblue}}{\thesubsection.}{0.45em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{4pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 1pt minus 1pt}{3pt plus 1pt}
+
+\title{\vspace{-1.20cm}\textbf{\Large\color{egblue} Genealogical Overfitting in Evolutionary LLM Search: Exact Heavy-Tail Ratchet Laws for MAP-Elites and Certified Minimax Control via EvolveGuard}}
+
+\author{%
+  \textbf{Fabien Pierret}\\[0.25em]
+  {\small Independent Researcher}\\[0.15em]
+  {\small \href{https://orcid.org/0009-0001-1223-2170}{ORCID: 0009-0001-1223-2170} \;\textbar\; \href{https://evolve.wallstreetdebug.com}{evolve.wallstreetdebug.com}}%
+}
+\date{\small Preprint (camera-ready manuscript) --- November 27, 2026}
+
+\begin{document}
+
+\twocolumn[{%
+  \begin{@twocolumnfalse}
+    \maketitle
+    \vspace{-0.65cm}
+
+    \begin{center}
+      \begin{minipage}{0.95\textwidth}
+        \footnotesize
+        \textbf{\color{egblue} Abstract.} Large language model (LLM)-driven evolutionary coding agents---including AlphaEvolve, OpenEvolve, ShinkaEvolve, QuantEvolve, MadEvolve, and latent KV-cache swarms such as SwarmEvolve---have rapidly moved from deterministic mathematical discovery into stochastic financial backtesting and autonomous agent optimization. While recent quantitative studies (notably MadEvolve, Sec.~7) audit backtest $p$-hacking against static i.i.d.\ Gaussian multiple-testing baselines ($\E[\max] = O(\sqrt{2\ln N})$) and assume that positive correlation among candidates is statistically conservative, we prove that both premises break down fundamentally under adaptive evolutionary search on a fixed finite dataset $\mathcal{D}$ of effective dimension $d \le T$. We establish four closed-form theorems:
+        \textbf{(1)~Genealogical Ratchet Law and Slepian Reversal (Theorem~1):} for an elitist $(1+\lambda)$ evolutionary loop on the unit strategy sphere $\mathbb{S}^{d-1}$, adaptive step-size mutations contract residual noise according to the exact recursion $\E[Z_G^2 \mid R_d] = R_d^2[1 - (1 - 1/d)(1 - c_2(\lambda)/(d-1))^G]$, scaling as $\Theta(\sqrt{G \max(1,\ln\lambda)})$ rather than $\Theta(\sqrt{2\ln(G\lambda)})$ ($12.92$ empirical vs.\ $12.93$ theoretical at $G=100, \lambda=10, d=252$, or $3.99\times$ above the static null $3.24$). Under fixed parent-child inheritance correlation $\rho$, the null ceiling $Z_{\mathrm{cap}}(\rho)$ is strictly \emph{increasing} in $\rho$---reversing Slepian's inequality by up to $18.92\times$ at $\rho = 0.98$.
+        \textbf{(2)~MAP-Elites Transcript Complexity and Heavy-Tail Compounding (Theorem~2):} an archive with $U$ accepted promotions across $N$ evaluations and $B$ behavioral niches spans Hamming-ball tree cardinality $\Mgen(N, U) = \sum_{u=0}^{U}\binom{N}{u}$; under heavy-tailed Student-$t_\nu$ returns ($\nu > 2$), the Single-Big-Jump radial law compounds with the geometric ratchet, driving naive static Deflated Sharpe Ratio ($\DSR(N)$) false-positive rates to $100.0\%$ while our genealogical heavy-tail $\QDSR_\nu^{\mathrm{evo}}$ restores exact control ($\FPR = 3.0\%\text{--}5.4\%$ at nominal $\alpha = 5\%$). We further quantify the overfitting velocity of high-throughput latent KV-cache swarms ($\lambda \le 200$, Corollary~2.1).
+        \textbf{(3)~Certified Minimax Evaluator \textsc{EvolveGuard} (Theorem~3):} combining $\QDSR_\nu^{\mathrm{evo}}$, Purged and Embargoed Walk-Forward/CPCV with a Thresholdout Validation Vault, adversarial slippage/latency/outlier-removal invariance, and exact closed-form Manski--Rosenbaum Berkson selection bounds under the non-compensatory minimax veto $\SIPS_\infty^{\mathrm{evo}} = \max_k I_k$ achieves $100.0\%$ rejection across four orthogonal reward-hacking archetypes (exposing $70.0\%\text{--}100.0\%$ linear-evaluator blindness) with $0.0\%$ false rejection on persistent alpha.
+        \textbf{(4)~Evolutionary Overfitting Cliff and Optimal Stopping Horizon $G^*$ (Theorem~4):} unguarded evolution degrades live out-of-sample Sharpe by $-39.3\%$ after peaking at $G^*$, whereas \textsc{EvolveGuard}'s compute-ROI stopping controller saves $72.6\%$ of LLM inference spend and delivers $5.11\times$ higher live Sharpe per dollar. On a 15-seed Competition-to-Live Numerai v5.2 benchmark (4-era purging, Student-$t_{3.2}$ shocks, regime inversions), \textsc{EvolveGuard} achieves $+1.660$ vs.\ $+1.311$ live Sharpe ($80\%$ win rate) while slashing maximum feature exposure by $-74.0\%$ ($0.101$ vs.\ $0.390$).
+
+        \smallskip
+        \noindent\textbf{\color{egblue} Keywords:} Evolutionary LLM search; MAP-Elites; OpenEvolve; MadEvolve; SwarmEvolve; Backtest overfitting; Slepian reversal; Extreme value theory; Heavy tails; Deflated Sharpe Ratio; Minimax $\SIPS_\infty$; Numerai.
+      \end{minipage}
+    \end{center}
+    \vspace{0.25cm}
+  \end{@twocolumnfalse}
+}]
+
+% ============================================================================
+\section{Introduction and Prior-Art Audit}
+% ============================================================================
+
+The past eighteen months have witnessed a paradigm shift in automated algorithmic discovery: coupling frontier large language models (LLMs) as semantic mutation operators with Quality-Diversity archives (MAP-Elites~\citep{mouret2015illuminating}) and island-model populations. Pioneered by \textsc{AlphaEvolve}~\citep{novikov2025alphaevolve} and democratized by \textsc{OpenEvolve}~\citep{sharma2025openevolve}, this architecture has rapidly expanded through sample-efficient bandit routing (\textsc{ShinkaEvolve}~\citep{lange2025shinkaevolve}), basin-hopping subroutines (\textsc{ImprovEvolve}~\citep{kravatskiy2026improvevolve}), autoresearch harness optimization (\textsc{MLEvolver}~\citep{tam2026mlevolver}), and latent-space KV-cache agent swarms (\textsc{SwarmEvolve}~\citep{jiang2026swarmevolve}) capable of evaluating hundreds of agents per round at $10\times\text{--}20\times$ higher wall-clock throughput.
+
+When applied to deterministic verification problems (matrix multiplication tensors, compiler layouts, circle packings), evaluator noise is identically zero. In quantitative finance and stochastic agent benchmarks, however, every candidate strategy is scored on a \textbf{fixed finite historical sample} $\mathcal{D}$ with low signal-to-noise ratio and heavy-tailed Student-$t_\nu$ return distributions~\citep{bailey2014deflated,bailey2014pseudo,lopezdeprado2018advances}. Recent finance-focused evolutionary frameworks directly confront this hazard:
+\begin{itemize}
+  \item \textsc{QuantEvolve}~\citep{yun2025quantevolve} deploys multi-agent MAP-Elites and island migration over equities and futures, explicitly acknowledging potential data-snooping vulnerability while leaving formal multiplicity control open.
+  \item \textsc{MadEvolve}~\citep{li2026madevolve_cosmo,kvasiuk2026madevolve_trading} evolves complete Bitcoin feature pipelines and execution strategies, devoting Section~7 to the central question \emph{``Research or P-Hacking?''}. Critically, however, its statistical null test assumes that $N$ evolutionary evaluations behave as static i.i.d.\ Gaussian draws ($\E[\max] = O(\sqrt{2\ln N})$) and asserts that candidate correlation makes independence \emph{``usually conservative''}~\citep[p.~31]{kvasiuk2026madevolve_trading}.
+\end{itemize}
+
+In this paper, building strictly on our prior classical extreme-value and minimax post-selection framework~\citep{pierret2026suite,pierret2026qdsr,pierret2026cbd,pierret2026sips} (with strictly classical statistics and zero speculative physical analogies), we prove that both assumptions fail catastrophically under adaptive genealogical evolution. Section~\ref{sec:thm1} establishes the exact spherical ratchet law and \textbf{Slepian Reversal} (Theorem~1). Section~\ref{sec:thm2} derives MAP-Elites Hamming-ball transcript complexity, heavy-tail Single-Big-Jump compounding, and the \textsc{SwarmEvolve} velocity corollary (Theorem~2). Section~\ref{sec:thm3} constructs the plug-and-play minimax evaluator \textsc{EvolveGuard} (Theorem~3), and Section~\ref{sec:thm4} proves the Evolutionary Overfitting Cliff and optimal compute-ROI stopping horizon $G^*$ (Theorem~4). Section~\ref{sec:exp} validates all four theorems across six reproducible experiments, including an end-to-end 15-seed Competition-to-Live \textsc{Numerai} v5.2 benchmark.
+
+% ============================================================================
+\section{Genealogical Ratchet Law and Slepian Reversal (Theorem 1)}
+\label{sec:thm1}
+% ============================================================================
+
+Let $\mathcal{D} = \{r_t\}_{t=1}^T$ be a fixed historical return sample under the complete null hypothesis $H_0$ ($\E[r_{t,\mathrm{OOS}} \mid \mathcal{F}_{t-1}] = 0$, $\Var(r_t) = \sigma^2 < \infty$), with standardized realization $\varepsilon = r / \sigma \in \R^T$. Each candidate strategy $\theta$ induces a unit-norm signal vector $w(\theta) \in \mathbb{S}^{d-1} \subset \mathcal{H}_d$ in an effective $d$-dimensional realizable feature/code subspace ($2 \le d \le T$). Let $\varepsilon_{\mathcal{H}} = \Pi_{\mathcal{H}_d}\varepsilon$, let $R_d = \|\varepsilon_{\mathcal{H}}\|_2$ denote the finite-sample exploitable noise norm, and define the standardized in-sample score $\widehat{Z}(\theta) = \langle w(\theta), \varepsilon_{\mathcal{H}} \rangle$.
+
+At generation $g = 0, \dots, G-1$, an elitist $(1+\lambda)$ evolutionary loop mutates parent $w^{(g)}$ into $\lambda$ offspring via localized code diffs preserving parent-child inheritance correlation $\rho_g = \cos\theta_g \in [0, 1)$:
+\begin{equation}
+  w_{\mathrm{child},j} = \cos(\theta_g)\,w^{(g)} + \sin(\theta_g)\,u_j,\quad u_j \perp w^{(g)},\; u_j \in \mathbb{S}^{d-2}.
+\end{equation}
+Decompose $\varepsilon_{\mathcal{H}} = Z_g w^{(g)} + \sqrt{R_d^2 - Z_g^2}\,e_\perp^{(g)}$ with $Z_g = \widehat{Z}(w^{(g)}) \ge 0$ and unit orthogonal residual $e_\perp^{(g)}$, and denote $M_{\lambda,g} = \max_{1 \le j \le \lambda} \langle u_j, e_\perp^{(g)} \rangle$.
+
+\begin{theorem}[Genealogical Ratchet Law \& Fixed-Correlation Ceiling]
+\label{thm:ratchet}
+Under isotropic orthogonal mutations $u_1,\dots,u_\lambda \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Unif}(\mathbb{S}^{d-2})$ and elitist retention $Z_{g+1} = \max(Z_g, \max_j \widehat{Z}(w_{\mathrm{child},j}))$:
+\begin{enumerate}
+  \item \textbf{Exact Optimal-Step Contraction:} When step angles adapt optimally to the strongest improving diff ($\theta_g^* = \arctan(\frac{\sqrt{R_d^2 - Z_g^2}}{Z_g} M_{\lambda,g}^+)$), the squared unexploited noise budget obeys the exact multiplicative recursion
+  \begin{equation}
+    R_d^2 - Z_{g+1}^2 = (R_d^2 - Z_g^2)\,\bigl(1 - (M_{\lambda,g}^+)^2\bigr).
+    \label{eq:exact_contraction}
+  \end{equation}
+  Conditioned on $R_d$ with isotropic initialization $\E[Z_0^2 \mid R_d] = R_d^2/d$,
+  \begin{equation}
+    \begin{split}
+      \E\!\left[Z_G^2 \mid R_d\right] &= R_d^2 \biggl[1 - \left(1 - \frac{1}{d}\right) \\
+      &\quad\times \left(1 - \frac{c_2(\lambda, d)}{d-1}\right)^G\biggr],
+    \end{split}
+    \label{eq:thm1_rms}
+  \end{equation}
+  where $c_2(\lambda, d) = (d-1)\E[(M_\lambda^+)^2] \to c_2(\lambda) := \E[(\max(0, \max_{1\le j \le \lambda} \xi_j))^2]$ for $\xi_j \stackrel{\mathrm{i.i.d.}}{\sim} \mathcal{N}(0, 1)$ ($c_2(1) = \frac{1}{2}$; $c_2(\lambda) \sim 2\ln\lambda$ as $\lambda \to \infty$). In the unsaturated regime $G c_2(\lambda) \ll d$ under Gaussian noise ($\E[R_d^2] = d$),
+  \begin{equation}
+    \begin{split}
+      \sqrt{\E[Z_G^2]} &= \sqrt{1 + G\,c_2(\lambda)} + O\!\left(\frac{(G c_2(\lambda))^{3/2}}{d}\right) \\
+      &= \Theta\!\left(\sqrt{G\max(1,\ln\lambda)}\right).
+    \end{split}
+  \end{equation}
+  \item \textbf{Fixed-Inheritance Ceiling:} Under constant parent-child correlation $\rho = \cos\theta \in (0, 1)$ and $\lambda \ge 2$ (so $\mu_\lambda > 0$), a child improves upon its parent iff $M_{\lambda,g} > \sqrt{\frac{1-\rho}{1+\rho}}\frac{Z_g}{\sqrt{R_d^2 - Z_g^2}}$, driving the mean-field median trajectory monotonically toward the exact equilibrium ceiling
+  \begin{equation}
+    Z_{\mathrm{cap}}(\rho; \lambda, d, R_d) = \frac{R_d}{\sqrt{1 + \dfrac{1-\rho}{1+\rho}\cdot \dfrac{d-1}{\mu_\lambda^2}}}, \quad \mu_\lambda = \E\!\left[\max_{1\le j \le \lambda} \xi_j\right].
+    \label{eq:zcap}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $u_j \perp w^{(g)}$, $\widehat{Z}(w_{\mathrm{child},j}) = Z_g\cos\theta_g + \sqrt{R_d^2 - Z_g^2}\langle u_j, e_\perp^{(g)}\rangle \sin\theta_g$. For $a = Z_g \ge 0$ and $b = \sqrt{R_d^2 - Z_g^2}\,M_{\lambda,g}^+ \ge 0$, $\max_{\theta \in [0,\pi/2]}(a\cos\theta + b\sin\theta) = \sqrt{a^2 + b^2}$, giving $Z_{g+1}^2 = Z_g^2 + (R_d^2 - Z_g^2)(M_{\lambda,g}^+)^2$ and immediately~\eqref{eq:exact_contraction}. Because $u_1,\dots,u_\lambda$ are isotropic on $\mathbb{S}^{d-2}$ independently of $(Z_0,\dots,Z_g, R_d)$, induction over $g = 0,\dots,G-1$ yields~\eqref{eq:thm1_rms}. Equating $\rho Z + \sqrt{1-\rho^2}\sqrt{R_d^2 - Z^2}\mu_\lambda/\sqrt{d-1} = Z$ and squaring yields~\eqref{eq:zcap}.
+\end{proof}
+
+\begin{corollary}[Slepian Reversal --- Refutation of Static Correlation Conservatism]
+In any static non-adaptive catalog of $N = G\lambda$ equi-correlated strategies with correlation $\rho > 0$, Slepian's inequality~\citep{slepian1962one} guarantees $\E[Z^*_{\mathrm{static}}(N;\rho)] \le \E[Z^*_{\mathrm{static}}(N;0)] \sim \sqrt{2\ln N}$ (monotonically decreasing in $\rho$). Under adaptive genealogical evolution, $Z_{\mathrm{cap}}(\rho)$ in~\eqref{eq:zcap} is strictly \emph{increasing} in $\rho \in (0, 1)$, exceeding the static i.i.d.\ Bailey--L\'opez de Prado bound by a polynomial factor $\Theta(\sqrt{G/\ln(G\lambda)})$ and violating Slepian's static correlated bound by an order of magnitude as $\rho \to 1^-$.
+\end{corollary}
+
+This directly refutes the static i.i.d.\ null calibration in \textsc{MadEvolve}~\citep[Sec.~7, p.~31]{kvasiuk2026madevolve_trading}: small, localized LLM code edits ($\rho \in [0.85, 0.98]$) do not make multiple-testing bounds conservative---they act as a directional ratchet that turns correlation into an overfitting amplifier.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_slepian_reversal_and_ratchet_law.png}
+  \caption{\textbf{Empirical Verification of Theorem~1 (Experiment~1, $d=252, \lambda=10, R=350$ replicates).} \textbf{(A)}~Genealogical adaptive evolution matches the closed-form law~\eqref{eq:thm1_rms} to $0.08\%$ precision ($12.92$ MC vs.\ $12.93$ theory at $G=100, N=1{,}000$), reaching $3.99\times$ above the static Bailey--L\'opez de Prado null ($3.24$). \textbf{(B)}~Direct \textbf{Slepian Reversal} at fixed $G=50, N=500$: as parent-child correlation $\rho \to 0.98$, static correlated catalogs drop from $3.04 \to 0.49$ while genealogical evolution climbs to $9.23$ ($18.92\times$ gap).}
+  \label{fig:fig1}
+\end{figure*}
+
+% ============================================================================
+\section{MAP-Elites Complexity and Heavy-Tail Compounding (Theorem 2)}
+\label{sec:thm2}
+% ============================================================================
+
+Real evolutionary engines (\textsc{OpenEvolve}, \textsc{QuantEvolve}, \textsc{SwarmEvolve}) maintain $B$ MAP-Elites niches across $I$ islands and execute $N = G\lambda$ evaluations while accepting $U \le N$ archive promotions. Furthermore, financial returns exhibit heavy Student-$t_\nu$ tails ($\nu \in [2.5, 5]$)~\citep{embrechts1997modelling,pierret2026qdsr}.
+
+\begin{theorem}[Adaptive Transcript Multiplicity \& Heavy-Tail Radial Compounding]
+\label{thm:heavytail}
+Let an evolutionary MAP-Elites archive run for $N = G\lambda$ evaluations across $B$ niches, accepting at most $U \in \{0,\dots,N\}$ promotions under binary keep/reject feedback:
+\begin{enumerate}
+  \item \textbf{Exact Hamming-Ball Transcript Cardinality:} Every reachable champion program is uniquely indexed by the promotion subset $S \subseteq \{1,\dots,N\}$ with $|S| \le U$ and champion cell $b \in \{1,\dots,B\}$, bounding the adaptive hypothesis tree cardinality by
+  \begin{equation}
+    \Mgen(N, U) = \sum_{u=0}^{U}\binom{N}{u} \le \left(\frac{eN}{U}\right)^U,\;\; M_{\mathrm{eff}}^{\mathrm{tree}} = B\,\Mgen(N, U).
+    \label{eq:hamming}
+  \end{equation}
+  In the Gaussian domain, $\E[\widehat{Z}(\hat{\theta}_N)] \le \sqrt{2\ln(B\Mgen(N, U))} \le \sqrt{2U\ln(eN/U) + 2\ln B}$, recovering Bailey--L\'opez de Prado at $U=0$ and matching Theorem~1's $\Theta(\sqrt{G\ln\lambda})$ scaling at $U=G$~\citep{russo2016controlling}.
+  \item \textbf{Joint $(R_d, A_G)$ Single-Big-Jump Envelope:} Suppose $\varepsilon_t$ are i.i.d.\ unit-variance Student-$t_\nu$ ($\nu > 2$, upper tail $\bar{F}(x) \sim \tilde{c}_\nu x^{-\nu}$ with $\tilde{c}_\nu = c_\nu ((\nu-2)/\nu)^{\nu/2}$). By the Subexponential Single-Big-Jump Principle~\citep{embrechts1997modelling}, $\P(R_d^2 - d > x^2) \sim 2d\tilde{c}_\nu x^{-\nu}$. Propagating both the alignment variance $\Var(A_G) \approx \frac{(1-A_G^2)^2}{4 A_G^2}\bigl[G\frac{v_2(\lambda)}{(d-1)^2} + \frac{2}{d^2}\bigr]$ (where $v_2(\lambda) = \Var((M_\lambda^+)^2)$) and the heavy-tail radial envelope yields the $(1-\alpha)$ genealogical critical threshold:
+  \begin{equation}
+    \begin{split}
+      Q_{1-\alpha}^{\mathrm{HT}}(Z_G) = \max\Biggl(&Q_{1-\alpha}^{\mathrm{bulk}}(Z_G), \\
+      &A_G^+\sqrt{d + \left(\frac{2 d \tilde{c}_\nu}{\alpha}\right)^{2/\nu}}\Biggr),
+    \end{split}
+    \label{eq:sbj}
+  \end{equation}
+  where $A_G^+ = \min(1, A_G + \tfrac{1}{2}z_\alpha \mathrm{SD}(A_G))$. Pairing~\eqref{eq:hamming}--\eqref{eq:sbj} with Pierret's exact heavy-tail $\QDSR_\nu^{\mathrm{evo}}(z; \Mevo, \hat{\nu}) = [F_{t_{\hat{\nu}}}(z)]^{\Mevo}$~\citep{pierret2026qdsr} restores finite-sample control $\FPR \le \alpha$ across all $\nu \in (2, \infty)$, whereas static $\DSR(N)$ collapses to $\FPR = 100\%$ and Gaussian genealogical tests overshoot $\alpha$ by $2\times\text{--}3.5\times$ on $\nu \le 4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[\textsc{SwarmEvolve} High-Throughput Velocity]
+\label{cor:swarm}
+In latent-space KV-cache evolutionary swarms (\textsc{SwarmEvolve}~\citep{jiang2026swarmevolve}, $\lambda = K_{\mathrm{swarm}} \in [50, 500]$ agents/round at $10\times\text{--}20\times$ higher round frequency $\nu_{\mathrm{round}}$), Theorem~1 yields per-minute squared noise velocity $\Delta(Z_g^2)/\Delta t \propto \nu_{\mathrm{round}}\cdot c_2(K_{\mathrm{swarm}}) \sim 2\nu_{\mathrm{round}}\ln K_{\mathrm{swarm}}$. Without an anti-overfitting gate, latent KV-cache parallelism accelerates backtest illusion onset linearly in wall-clock speed.
+\end{corollary}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_heavy_tail_single_big_jump_and_fpr_collapse.png}
+  \caption{\textbf{Empirical Verification of Theorem~2 (Experiment~2, $G=40, \lambda=10, d=252, R=500, \alpha=5\%$).} \textbf{(A)}~The joint Single-Big-Jump threshold $Q_{0.95}^{\mathrm{HT}}$ tracks the empirical 95th null quantile tightly from Student-$t_{2.5}$ ($13.31$ vs.\ $13.79$) to Gaussian ($10.41$ vs.\ $10.45$). \textbf{(B)}~Naive static $\DSR(N)$ (\textsc{MadEvolve} Sec.~7) collapses to $100.0\%$ false positives on every regime; Gaussian-only genealogical tests overshoot to $17.8\%$ on $t_3$; \textsc{EvolveGuard} $\QDSR_\nu^{\mathrm{evo}}$ holds strict control ($3.0\%\text{--}5.4\%$).}
+  \label{fig:fig2}
+\end{figure*}
+
+% ============================================================================
+\section{The Certified Minimax Evaluator: EvolveGuard (Theorem 3)}
+\label{sec:thm3}
+% ============================================================================
+
+Replacing scalar fitness ($\widehat{\SR}_{\mathrm{IS}}$) with a naive linear weighted sum $\sum_k w_k (1 - I_k(\theta))$ remains adversarially exploitable by LLM coding agents. We define four orthogonal failure indices $I(\theta) = (I_{\mathrm{mul}}^{\mathrm{evo}}, I_{\mathrm{OOD}}^{\mathrm{CPCV}}, I_{\mathrm{inv}}^{\mathrm{exec}}, I_{\mathrm{col}}^{\mathrm{arch}}) \in [0, 1]^4$:
+\begin{enumerate}
+  \item \textbf{Genealogical Heavy-Tail Multiplicity ($I_{\mathrm{mul}}^{\mathrm{evo}}$):} $1 - \QDSR_{\hat{\nu}}^{\mathrm{evo}}(\widehat{Z}; \Mevo, \hat{\nu})$, with tail index $\hat{\nu}$ estimated via fast profile Student-$t$ MLE.
+  \item \textbf{Purged \& Embargoed Walk-Forward / CPCV Collapse ($I_{\mathrm{OOD}}^{\mathrm{CPCV}}$):} enforces strict temporal purging (removing overlapping target horizons, e.g., $4$ weekly eras for Numerai 20-day targets~\citep{lopezdeprado2018advances}) and post-test embargo, combining PBO, IS-to-OOS degradation, and chronological recent-regime breaks, gated by a \textbf{Thresholdout Validation Vault}~\citep{dwork2015reusable} that bounds adaptive vault promotions to $U_{\mathrm{vault}} \le U_{\max}$.
+  \item \textbf{Adversarial Execution \& Outlier Invariance ($I_{\mathrm{inv}}^{\mathrm{exec}}$):} measures worst relative Sharpe collapse under $2\times\text{--}3\times$ transaction/slippage cost stress, 1-bar execution delay, 1\% winsorization, and removal of the top 1\% highest-return bars.
+  \item \textbf{Berkson Regime Selection Bias ($I_{\mathrm{col}}^{\mathrm{arch}}$):} applies our exact closed-form H\'ajek IPSW Manski--Rosenbaum partial-identification interval~\citep{manski1990nonparametric,rosenbaum2002observational,pierret2026sips} at sensitivity $\Gamma > 1$ over active vs.\ cash-abstained periods, exposing volatility-gating rules that delete crash bars to inflate $\widehat{\SR}$.
+\end{enumerate}
+
+\begin{theorem}[Minimax Fitness Certification]
+\label{thm:minimax}
+By Theorem~1 of~\citet{pierret2026sips}, for any threshold $\tau \in [1/4, 1)$ (including canonical $\tau = 1/2$), every convex linear risk aggregator $\sum_{k=1}^4 w_k I_k(\theta)$ (dually, linear fitness $S_w(\theta) = \sum_{k=1}^4 w_k (1 - I_k(\theta))$) admits an adversarial single-mode failure corner ($I_{k^*} = 1$, $I_{j \ne k^*} = 0$) with undetected risk $R_{\max} = 1$. Conversely, the non-compensatory \textsc{EvolveGuard} fitness gate
+\begin{equation}
+  \SIPS_\infty^{\mathrm{evo}}(\theta) = \max\!\bigl(I_{\mathrm{mul}}^{\mathrm{evo}},\, I_{\mathrm{OOD}}^{\mathrm{CPCV}},\, I_{\mathrm{inv}}^{\mathrm{exec}},\, I_{\mathrm{col}}^{\mathrm{arch}}\bigr),
+\end{equation}
+\begin{equation}
+  F_{\mathrm{EG}}(\theta) = \begin{cases}
+    \widehat{S}_{\mathrm{purged}}(\theta)\bigl(1 - \SIPS_\infty^{\mathrm{evo}}(\theta)\bigr), & \text{if } \SIPS_\infty^{\mathrm{evo}} \le \tau \\
+    & \;\land\; \QDSR_{\hat{\nu}}^{\mathrm{evo}} \ge 1-\alpha,\\
+    -\,\SIPS_\infty^{\mathrm{evo}}(\theta), & \text{otherwise (hard veto)},
+  \end{cases}
+\end{equation}
+achieves minimax-optimal risk $R_{\max}(F_{\mathrm{EG}}) = 0$ across all four orthogonal failure manifolds while returning only bottlenecked qualitative remediation hints to the LLM prompt (zero raw vault leakage).
+\end{theorem}
+
+% ============================================================================
+\section{Optimal Stopping Horizon and Compute-ROI Law (Theorem 4)}
+\label{sec:thm4}
+% ============================================================================
+
+\begin{theorem}[Evolutionary Overfitting Cliff \& Compute-Optimal Stopping]
+\label{thm:stopping}
+Consider a strategy space containing a low-dimensional persistent alpha vector $\mu_{\mathrm{true}}$ ($\|\mu_{\mathrm{true}}\|_2 = \delta_{\mathrm{true}} > 0$) embedded inside $d$-dimensional finite-sample noise $\varepsilon$. When early LLM diffs capture true-signal alignment $\gamma(g)$ while later generations accumulate orthogonal noise $\beta_{\mathrm{noise}}(g) = \Theta(\sqrt{g\,c_2(\lambda)})$, expected live out-of-sample Sharpe obeys
+\begin{equation}
+  \E\!\left[\SR_{\mathrm{OOS}}(g)\right] = \frac{\delta_{\mathrm{true}}\,\gamma(g)}{\sqrt{\gamma(g)^2 + \beta_{\mathrm{noise}}^2(g)}},
+\end{equation}
+which attains a unique interior peak at finite generation $G^* < \infty$ and decays monotonically for $g > G^*$ (the \textbf{Evolutionary Overfitting Cliff}). Halting evolution at $G_{\mathrm{stop}} = \inf\{g \ge g_{\min} : \max_{j \in [g-W+1, g]} \Delta J(j) \le 0 \lor U_{\mathrm{vault}}(g) \ge U_{\max}\}$, where
+\begin{equation}
+  \begin{split}
+    \Delta J(g) &= \bigl(F_{\mathrm{EG}}(\hat{\theta}_g) - F_{\mathrm{EG}}(\hat{\theta}_{g-1})\bigr) \\
+    &\quad - \Delta\tau_{\mathrm{gen}}(g) - \eta_{\mathrm{roi}}\lambda c_{\mathrm{eval}},
+  \end{split}
+\end{equation}
+eliminates post-$G^*$ OOS degradation and strictly dominates unguarded evolution in live OOS Sharpe per USD of LLM compute.
+\end{theorem}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_swarmevolve_velocity_and_overfitting_cliff.png}
+  \caption{\textbf{SwarmEvolve Velocity and the Evolutionary Overfitting Cliff (Experiment~3).} \textbf{(A)}~Raising latent swarm width $\lambda \in \{2, 10, 50, 200\}$ accelerates null overfitting exactly as predicted by Theorem~1 ($12.38$ MC vs.\ $12.39$ theory at $\lambda=200, G=30$). \textbf{(B)}~Under finite true signal plus Student-$t_{3.5}$ noise ($R=80$ replicates), unguarded live OOS Sharpe peaks at $2.47$ ($g=7$) then collapses $-39.3\%$ to $1.50$, whereas \textsc{EvolveGuard} halts at $G^*=12.3$ ($-72.6\%$ compute spend) and locks in $+40.0\%$ higher final live Sharpe ($2.10$).}
+  \label{fig:fig3}
+\end{figure*}
+
+% ============================================================================
+\section{Experimental Validation and Numerai v5.2 Live Benchmark}
+\label{sec:exp}
+% ============================================================================
+
+All six experiments are deterministically reproducible via \texttt{sim/run\_all\_experiments.py} (output SHA-256 \nolinkurl{2c6b7fc25f4804a2...}) in our open-source Python package \texttt{evolveguard}.
+
+\begin{table}[t]
+\centering
+\caption{Summary of Heavy-Tail Genealogical FPR Control (Experiment~2, $G=40, \lambda=10, d=252, R=500, \alpha=5\%$).}
+\label{tab:exp2}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Tail & Emp. $q_{95}$ & $Q_{0.95}^{\mathrm{HT}}$ & Static DSR & Gauss Evo & \textbf{EvolveGuard} \\
+\midrule
+$t_{2.5}$  & 13.31 & 13.79 & 100.0\% & 11.8\% & \textbf{4.2\%} \\
+$t_{3.0}$  & 11.89 & 12.65 & 100.0\% & 17.8\% & \textbf{3.0\%} \\
+$t_{4.0}$  & 11.48 & 11.39 & 100.0\% & 12.2\% & \textbf{5.4\%} \\
+$t_{6.0}$  & 10.64 & 10.76 & 100.0\% &  9.2\% & \textbf{4.2\%} \\
+Gaussian   & 10.41 & 10.45 & 100.0\% &  3.4\% & \textbf{3.4\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Experiments 1--2: Ratchet Precision, Slepian Reversal, and Heavy-Tail FPR}
+Figure~\ref{fig:fig1} confirms Theorem~1 to sub-percent precision across $G \in [1, 100]$: at $G=50$ ($N=500$), empirical adaptive evolution reaches $10.29$ vs.\ $10.31$ theoretical ($0.19\%$ error, $3.38\times$ the static null $3.04$); at $G=100$ ($N=1{,}000$), it reaches $12.92$ vs.\ $12.93$ ($0.08\%$ error, $3.99\times$ static $3.24$). Sweeping parent-child correlation $\rho$ from $0 \to 0.98$ drives static catalogs downward ($3.04 \to 0.49$) while propelling genealogical evolution upward ($3.04 \to 9.23$, an $18.92\times$ Slepian Reversal gap). Table~\ref{tab:exp2} and Figure~\ref{fig:fig2} confirm that static $\DSR(N)$ suffers $100.0\%$ false-positive collapse across every tail regime, whereas \textsc{EvolveGuard}'s joint $(R_d, A_G)$ Single-Big-Jump threshold restores nominal $\alpha=5\%$ control ($3.0\%\text{--}5.4\%$).
+
+\subsection{Experiments 3--4 \& 6: Overfitting Cliff, Minimax Veto, and Compute-ROI}
+Figure~\ref{fig:fig3}B empirically reproduces the Evolutionary Overfitting Cliff across $80$ independent Student-$t_{3.5}$ runs: unguarded live Sharpe collapses from $2.47$ ($g=7$) to $1.50$ ($g=45$) even as in-sample Sharpe climbs past $4.1$. \textsc{EvolveGuard} automatically halts at mean $G^* = 12.3$, cutting LLM spend by $72.6\%$ and elevating realized live Sharpe to $2.10$ ($+40.0\%$), yielding a universal $5.11\times$ Sharpe-per-dollar Compute-ROI multiplier across SwarmEvolve 8B, Gemini Flash, Gemini~4 Neon, and frontier tiers (Figure~\ref{fig:fig6}). In Experiment~4 (Figure~\ref{fig:fig4}, Table~\ref{tab:exp4}, $400$ strategies), \textsc{EvolveGuard} achieves $100.0\%$ veto rejection on all four single-mode evolutionary cheats where linear averages exhibit $70.0\%\text{--}100.0\%$ blindness, while retaining $100.0\%$ of certified alpha ($0.0\%$ false rejection).
+
+\begin{table}[t]
+\centering
+\caption{Adversarial Single-Mode Cheat Benchmark (Experiment~4, $N=80$/archetype) and 15-Seed Numerai v5.2 Live Benchmark (Experiment~5).}
+\label{tab:exp4}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Exp.~4 Archetype (Rejection Rate)} & Linear Eval. & \textbf{EvolveGuard} \\
+\midrule
+1. Genealogical Noise Mirage ($t_3$) & 30.0\% & \textbf{100.0\%} \\
+2. Walk-Forward Regime Overfit       & 15.0\% & \textbf{100.0\%} \\
+3. Single-Spike / Slippage Cheat     & 17.5\% & \textbf{100.0\%} \\
+4. Berkson Abstention Cheat ($\Gamma=1.6$) &  0.0\% & \textbf{100.0\%} \\
+5. Certified Persistent Alpha (FPR)  &  0.0\% & \textbf{0.0\%} \\
+\midrule
+\textbf{Exp.~5 Numerai v5.2 (24 Live Eras)} & Unguarded & \textbf{EvolveGuard} \\
+\midrule
+Live CORR Sharpe (15-seed mean)      & $+1.311$ & $\mathbf{+1.660}$ \\
+Live Mean CORR                       & $+0.1112$ & $\mathbf{+0.1409}$ \\
+Live Mean MMC                        & $+0.0564$ & $+0.0531$ \\
+Max Feature Exposure ($\downarrow$)  & $0.390$  & $\mathbf{0.101}$ \\
+Max Era Drawdown ($\downarrow$)      & $0.0895$ & $\mathbf{0.0515}$ \\
+Head-to-Head Live Win Rate           & 20.0\%   & \textbf{80.0\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_minimax_sips_adversarial_benchmark.png}
+  \caption{\textbf{Minimax $\SIPS_\infty^{\mathrm{evo}}$ vs.\ Linear Weighted Evaluators (Experiment~4, 400 strategies).} \textbf{(A)}~\textsc{EvolveGuard} blocks $100.0\%$ of single-mode cheats across all four failure manifolds with $0.0\%$ false rejection on true alpha. \textbf{(B)}~Linear averages dilute single-pillar violations below $\tau=0.50$, exposing $70.0\%\text{--}100.0\%$ adversarial blindness.}
+  \label{fig:fig4}
+\end{figure*}
+
+\subsection{Experiment 5: Competition-to-Live Numerai v5.2 Benchmark}
+To test real-world tournament mechanics, we construct a 15-seed multi-era Numerai v5.2 benchmark (72 training eras + 24 strictly unseen live holdout eras, 4-era overlapping targets, heavy-tailed Student-$t_{3.2}$ era shocks, persistent nonlinear feature interactions, and crowded linear regime tilts that invert in live eras). As shown in Figure~\ref{fig:fig5} and Table~\ref{tab:exp4}, \textsc{EvolveGuard} (enforcing 4-era purging/embargo, per-era feature neutralization, $\QDSR_\nu^{\mathrm{evo}}$, and minimax exposure veto) outperforms unguarded evolution in $12/15$ independent markets ($80.0\%$ win rate), boosting live CORR Sharpe by $+26.6\%$ ($+1.660$ vs.\ $+1.311$) while slashing maximum feature exposure by $-74.0\%$ ($0.101$ vs.\ $0.390$) and maximum era drawdown by $-42.4\%$ ($0.0515$ vs.\ $0.0895$).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_numerai_competition_to_live.png}
+  \caption{\textbf{Competition-to-Live Numerai v5.2 Multi-Seed Benchmark (Experiment~5, 15 seeds, 24 strictly unseen live eras).} \textbf{(A)}~Mean cumulative live CORR shows durable outperformance of \textsc{EvolveGuard} over unguarded in-sample selection. \textbf{(B)}~Simultaneous gains in live Sharpe ($+1.66$ vs.\ $+1.31$), live CORR ($+0.141$ vs.\ $+0.111$), and dramatic reductions in feature exposure ($-74.0\%$) and era drawdown ($-42.4\%$).}
+  \label{fig:fig5}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_compute_roi_pareto_frontier.png}
+  \caption{\textbf{Compute-ROI Pareto Frontier (Experiment~6).} \textbf{(A)}~Realized live OOS Sharpe vs.\ cumulative Gemini~4 Neon inference spend: unguarded evolution pays $3.65\times$ more compute to end with $28.6\%$ worse live performance. \textbf{(B)}~Universal $5.11\times$ Sharpe-per-dollar ROI advantage across local SwarmEvolve 8B, Gemini Flash, Gemini~4 Neon, and frontier tiers.}
+  \label{fig:fig6}
+\end{figure*}
+
+% ============================================================================
+\section{Conclusion and Open-Source Software Availability}
+% ============================================================================
+
+Evolutionary LLM coding agents fundamentally alter the statistics of backtest overfitting: localized code diffs convert positive parent-child correlation from a Slepian variance-reducer into a directional noise ratchet, and heavy-tailed return distributions amplify the resulting mirage far beyond static Gaussian multiple-testing baselines. \textsc{EvolveGuard} resolves this failure mode end-to-end via exact genealogical heavy-tail $\QDSR_\nu^{\mathrm{evo}}$, purged walk-forward Thresholdout gating, non-compensatory minimax $\SIPS_\infty^{\mathrm{evo}}$, and compute-optimal stopping $G^*$.
+
+\paragraph{Lean~4 Machine-Checked Algebraic Core.} To eliminate algebraic sign, boundary-condition, or division-by-zero errors in the deterministic cores of our main results, we release a self-contained, zero-dependency Lean~4 (\texttt{v4.36.0}) verification module (\texttt{lean/EvolveGuardCore.lean}; zero \texttt{sorry}, standard kernel axioms only verified via \texttt{\#print axioms}, independently audited by two adversarial reviewers). Over exact rationals $\mathbb{Q}$ (whose ordered-field proofs transfer verbatim to $\mathbb{R}$), this module machine-checks: (i)~the one-step and $G$-step geometric ratchet contraction identities~\eqref{eq:exact_contraction}, monotonicity, and sphere boundedness of Theorem~\ref{thm:ratchet}; (ii)~the Lagrange step-angle upper bound, exact equality criterion $s Z = c b$, and conditional first-quadrant attainment when $r = \sqrt{Z^2 + b^2}$ exists; (iii)~denominator positivity and strict monotonicity of $Z_{\mathrm{cap}}^2(\rho)$ in~\eqref{eq:zcap} for $\rho \in [0, 1)$ (Corollary~1.1); and (iv)~for any four-pillar simplex weight vector and $\tau \in [1/4, 1)$, strict adversarial separation where a catastrophic single-mode failure ($\SIPS_\infty = 1 > \tau$) passes $\sum_k w_k I_k \le \tau$ while being blocked by $\SIPS_\infty \le \tau$ (Theorem~\ref{thm:minimax}). The probabilistic, asymptotic, and heavy-tail results (Eqs.~\eqref{eq:thm1_rms}--\eqref{eq:sbj}, Slepian's static inequality, Theorems~\ref{thm:heavytail} and~\ref{thm:stopping}) remain proved analytically in the text and validated via the reproducible Monte Carlo and Numerai v5.2 benchmarks.
+
+The complete Python package (\texttt{evolveguard}, MIT license), drop-in \textsc{OpenEvolve}/\textsc{MadEvolve} evaluator harness, \textsc{Numerai} v5.2 Competition-to-Live pipeline, Lean~4 verification module, reproducible simulation suite, and interactive edge auditor (\url{https://evolve.wallstreetdebug.com}) are released openly at \url{https://github.com/fabien-pierret/evolveguard}.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

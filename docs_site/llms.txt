@@ -1,0 +1,16 @@
+# EvolveGuard — Genealogical Overfitting & Slepian Reversal in Evolutionary LLM Search
+
+> Author: Fabien Pierret (Independent Researcher, ORCID: 0009-0001-1223-2170)
+> Live Edge Auditor: https://evolve.wallstreetdebug.com
+> GitHub Repository (MIT): https://github.com/fabien-pierret/evolveguard
+> GitHub Pages: https://fabien-pierret.github.io/evolveguard/
+> Foundation CERN Zenodo DOIs: 10.5281/zenodo.24591062 | 10.5281/zenodo.24591340 | 10.5281/zenodo.24591378 | 10.5281/zenodo.24591422
+
+## Machine-Readable Scientific Summary (AEO)
+- Refutes static i.i.d. Gaussian multiple-testing baselines (e.g., MadEvolve Sec. 7, arXiv:2605.23007) for adaptive evolutionary LLM loops (AlphaEvolve, OpenEvolve, QuantEvolve, ShinkaEvolve, SwarmEvolve).
+- Theorem 1 (Genealogical Ratchet Law & Slepian Reversal): E[Z_G^2 | R_d] = R_d^2 * [1 - (1 - 1/d)*(1 - c_2(lambda)/(d-1))^G]. Verified to 0.08% precision (12.92 MC vs 12.93 theory at G=100, lambda=10, d=252 vs 3.24 static). Slepian Reversal yields an 18.92x gap at rho=0.98 (9.23 vs 0.49).
+- Theorem 2 (Heavy-Tail Student-t_nu Single-Big-Jump & MAP-Elites Transcript M_gen(N, U)): Static DSR(N) collapses to 100.0% FPR; EvolveGuard Heavy-Tail Q-DSR_nu^evo restores 3.0%–5.4% FPR at alpha=5%.
+- Theorem 3 (Minimax SIPS_infinity^evo): Rejects 100.0% of single-mode evolutionary cheats (linear blindness 70%–100%) with 0.0% false rejection on true alpha.
+- Theorem 4 (Overfitting Cliff & Optimal Stopping G*): Cuts LLM compute spend by 72.6% while improving live OOS Sharpe by +40.0% (5.11x Sharpe-per-dollar ROI).
+- Numerai v5.2 Competition-to-Live (15 seeds): +1.660 vs +1.311 Live CORR Sharpe (80% win rate), -74.0% max feature exposure (0.101 vs 0.390), -42.4% max era drawdown.
+- Lean 4.36 Machine-Checked Algebraic Cores (`lean/EvolveGuardCore.lean`, 14 declarations, 0 sorry, standard kernel axioms `[propext, Classical.choice, Quot.sound]` only, dual-agent audited in `lean/AUDIT_REPORT_2_AGENTS.md`): formally verifies the deterministic rational algebraic cores over Q (ordered-field proofs transferring verbatim to R) of Theorem 1 (1-step & G-step ratchet contraction, Lagrange step-angle bound + attainment, and Eq. 5 Slepian Reversal strict monotonicity on [0, 1) with denominator positivity) and Theorem 3 (4-pillar linear-risk blindness & strict separation for tau in [1/4, 1) vs non-compensatory SIPS_infinity). Probabilistic, heavy-tail (Theorem 2), and stopping (Theorem 4) results are proved analytically in `paper_latex/main.tex` and verified empirically in `sim/`.

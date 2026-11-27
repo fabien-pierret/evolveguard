@@ -1,0 +1,17 @@
+{
+  "slug": "evolveguard-auditor",
+  "version": "0.1.0",
+  "author": "Fabien Pierret",
+  "orcid": "0009-0001-1223-2170",
+  "license": "Commercial / Wall Street Debug Club Pro (Underlying Library MIT / Research CC BY 4.0)",
+  "compatibility": ["hermes-agent", "claude-code", "antigravity", "openevolve", "python-cli"],
+  "homepage": "https://evolve.wallstreetdebug.com",
+  "dois": {
+    "software_v1": "10.5281/zenodo.24591062",
+    "paper1_qdsr": "10.5281/zenodo.24591340",
+    "paper2_llm_cbd": "10.5281/zenodo.24591378",
+    "paper3_sips_mia": "10.5281/zenodo.24591422",
+    "paper4_evolveguard": "PENDING_ZENODO_DOI_5"
+  },
+  "publishedAt": 1795723200000
+}

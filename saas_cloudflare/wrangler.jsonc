@@ -1,0 +1,34 @@
+{
+  "name": "evolveguard-auditor",
+  "main": "dist/worker.js",
+  "compatibility_date": "2026-11-27",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "evolve.wallstreetdebug.com",
+      "custom_domain": true
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "vars": {
+    "APP_VERSION": "1.0.0",
+    "AUDIT_HUB_URL": "https://audit.wallstreetdebug.com",
+    "STRIPE_PRO_MONTHLY_URL": "https://fabienpierret.gumroad.com/l/qdsr-sips-auditor/LAUNCH29",
+    "STRIPE_DESK_MONTHLY_URL": "https://fabienpierret.gumroad.com/l/qdsr-sips-auditor?option=XDXYWaRxCInu-NccHstPIw%3D%3D",
+    "GUMROAD_CLUB_URL": "https://fabienpierret.gumroad.com/l/qdsr-sips-auditor/LAUNCH29",
+    "GUMROAD_SUBSCRIBE_URL": "https://fabienpierret.gumroad.com/subscribe",
+    "GITHUB_REPO_URL": "https://github.com/fabien-pierret/evolveguard",
+    "ORCID_URL": "https://orcid.org/0009-0001-1223-2170"
+  }
+}

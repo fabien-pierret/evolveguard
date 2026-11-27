@@ -1,0 +1,19 @@
+{
+  "name": "evolveguard-saas-worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EvolveGuard Edge SaaS & API (evolve.wallstreetdebug.com) — Certified Anti-Overfitting Evaluator for OpenEvolve, MadEvolve, SwarmEvolve, QuantEvolve & Numerai v5.2.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npx esbuild tests/verify_math.ts --bundle --format=esm --platform=node | node --input-type=module",
+    "dev": "npm run build && npx wrangler dev",
+    "deploy:dry": "npm run build && npx wrangler deploy --dry-run",
+    "deploy": "npm run build && npx wrangler deploy"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.2"
+  }
+}

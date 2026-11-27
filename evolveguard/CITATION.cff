@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use EvolveGuard or cite the Genealogical Overfitting & Slepian Reversal Theorems, please cite this software and the accompanying CERN Zenodo preprint."
+title: "EvolveGuard: Certified Anti-Overfitting Evaluator for Evolutionary LLM Search and Quantitative Pipelines"
+type: software
+version: "0.1.0"
+date-released: "2026-11-27"
+license: MIT
+authors:
+  - family-names: "Pierret"
+    given-names: "Fabien"
+    orcid: "https://orcid.org/0009-0001-1223-2170"
+repository-code: "https://github.com/fabien-pierret/evolveguard"
+url: "https://evolve.wallstreetdebug.com"
+references:
+  - type: article
+    title: "The Quantum Overfitting Amplification Theorem and Heavy-Tail Quantum-Adjusted Deflated Sharpe Ratio (Q-DSR_nu)"
+    authors:
+      - family-names: "Pierret"
+        given-names: "Fabien"
+        orcid: "https://orcid.org/0009-0001-1223-2170"
+    year: 2026
+    doi: "10.5281/zenodo.24591340"
+  - type: article
+    title: "Minimax Impossibility of Linear Post-Selection Auditors (SIPS_infinity) and Analytical Coupling Between Welch Superposition and Membership Inference"
+    authors:
+      - family-names: "Pierret"
+        given-names: "Fabien"
+        orcid: "https://orcid.org/0009-0001-1223-2170"
+    year: 2026
+    doi: "10.5281/zenodo.24591422"

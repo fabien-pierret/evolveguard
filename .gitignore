@@ -1,0 +1,20 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+node_modules/
+.wrangler/
+saas_cloudflare/dist/
+saas_cloudflare/src/generated/
+paper_latex/main.aux
+paper_latex/main.out
+paper_latex/main.pdf
+paper_latex/main.log
+paper_latex/main.blg
+evolveguard/examples/numerai_output/
+numerai_live_verified.csv
+# Internal French CEO launch & deposit playbooks (kept local)
+lancement_X/
+PROJET_A_SUIVI_ET_AUDIT.md
+paper_latex/GUIDE_DEPOT_ZENODO_DOI5.md

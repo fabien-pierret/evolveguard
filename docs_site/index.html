@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>EvolveGuard — Genealogical Overfitting & Slepian Reversal in Evolutionary LLM Search (Lean 4 Verified)</title>
+<meta name="description" content="Machine-checked Lean 4 algebraic proofs and reproducible heavy-tail benchmarks exposing Slepian Reversal in OpenEvolve, MadEvolve, SwarmEvolve, QuantEvolve & Numerai v5.2." />
+<link rel="alternate" type="text/plain" title="LLMs Context" href="./llms.txt" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Genealogical Overfitting in Evolutionary LLM Search: Exact Heavy-Tail Ratchet Laws for MAP-Elites and Certified Minimax Control via EvolveGuard",
+  "author": {
+    "@type": "Person",
+    "name": "Fabien Pierret",
+    "sameAs": "https://orcid.org/0009-0001-1223-2170"
+  },
+  "datePublished": "2026-11-27",
+  "url": "https://fabien-pierret.github.io/evolveguard/",
+  "codeRepository": "https://github.com/fabien-pierret/evolveguard",
+  "keywords": ["Evolutionary LLM Search", "OpenEvolve", "MadEvolve", "SwarmEvolve", "QuantEvolve", "MAP-Elites", "Slepian Reversal", "Deflated Sharpe Ratio", "Lean 4", "Numerai"]
+}
+</script>
+<style>
+  :root { --bg:#0f0e0d; --card:#171614; --border:#2e2b26; --text:#f5f2eb; --muted:#a69f93; --accent:#e84a27; --teal:#10b981; --mono:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Inter",Arial,sans-serif; line-height:1.65; }
+  .wrap { max-width:980px; margin:0 auto; padding:42px 22px 84px; }
+  h1 { font-size:clamp(28px,4vw,42px); line-height:1.12; margin:12px 0 14px; }
+  h1 span { color:var(--accent); }
+  h2 { font-size:21px; margin:34px 0 12px; color:#f5f2eb; border-bottom:1px solid var(--border); padding-bottom:6px; }
+  p, li { color:#d6d1c7; margin-bottom:10px; }
+  a { color:#ff7a59; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .badge { font-family:var(--mono); font-size:11.5px; padding:4px 9px; border-radius:5px; border:1px solid var(--border); background:var(--card); color:#f5f2eb; }
+  .badge.lean { border-color:rgba(16,185,129,0.5); color:#34d399; }
+  .badge.accent { border-color:rgba(232,74,39,0.55); color:#ff7a59; }
+  .cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 30px; }
+  .btn { display:inline-block; padding:11px 18px; border-radius:8px; font-weight:700; font-size:14px; border:1px solid var(--border); color:#fff; background:var(--card); }
+  .btn.primary { background:var(--accent); border-color:var(--accent); }
+  table { width:100%; border-collapse:collapse; margin:16px 0; font-family:var(--mono); font-size:13px; }
+  th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; }
+  th { color:var(--muted); font-size:11.5px; text-transform:uppercase; }
+  pre { background:#0b0a09; border:1px solid var(--border); border-radius:8px; padding:14px; overflow-x:auto; font-family:var(--mono); font-size:12.5px; color:#e7e5e4; margin:12px 0; }
+  .fig-grid { display:grid; grid-template-columns:1fr; gap:18px; margin:18px 0; }
+  .fig-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; }
+  .fig-card img { width:100%; height:auto; border-radius:6px; background:#fff; }
+  .fig-card p { font-size:13px; color:var(--muted); margin:10px 0 0; }
+  footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--border); font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="badges">
+    <span class="badge accent">EVOLVEGUARD v0.1.0 · MIT</span>
+    <span class="badge lean">LEAN 4.36 MACHINE-CHECKED (0 SORRY)</span>
+    <span class="badge">ORCID 0009-0001-1223-2170</span>
+    <span class="badge">SEO / AEO · /llms.txt</span>
+  </div>
+  <h1>Genealogical Overfitting &amp; <span>Slepian Reversal</span> in Evolutionary LLM Search</h1>
+  <p>
+    <strong>Author:</strong> Fabien Pierret (Independent Researcher). Reproducible mathematical proofs, Lean 4 machine-checked algebraic certificates, plug-and-play <code>OpenEvolve</code>/<code>MadEvolve</code>/<code>SwarmEvolve</code> anti-overfitting harness, and Competition-to-Live <strong>Numerai v5.2</strong> pipeline.
+  </p>
+
+  <div class="cta-row">
+    <a class="btn primary" href="https://evolve.wallstreetdebug.com" target="_blank" rel="noopener">Launch Live Edge Auditor</a>
+    <a class="btn" href="https://github.com/fabien-pierret/evolveguard" target="_blank" rel="noopener">GitHub Repository (MIT)</a>
+    <a class="btn" href="./EvolveGuard_Preprint_Pierret_2026.pdf" target="_blank" rel="noopener">Download Camera-Ready PDF</a>
+    <a class="btn" href="./llms.txt" target="_blank" rel="noopener">Machine-Readable llms.txt</a>
+  </div>
+
+  <h2>1. Summary of Verified Discoveries (Theorems 1–4)</h2>
+  <table>
+    <thead><tr><th>Result</th><th>Static / Linear Baseline</th><th>EvolveGuard / Exact Theory</th><th>Verification</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Theorem 1 — Genealogical Ratchet</strong> (d=252, G=100, λ=10, N=1,000)</td><td>3.24 (BLdP static null)</td><td><strong>12.92</strong> MC vs <strong>12.93</strong> theory (0.08% err, 3.99×)</td><td>Monte Carlo + Lean 4</td></tr>
+      <tr><td><strong>Corollary 1.1 — Slepian Reversal</strong> (ρ = 0.98, N=500)</td><td>0.49 (static correlated)</td><td><strong>9.23</strong> genealogical (<strong>18.92×</strong> gap)</td><td>Monte Carlo + Lean 4</td></tr>
+      <tr><td><strong>Theorem 2 — Heavy-Tail Student-t<sub>ν</sub> FPR</strong> (α=5%, G=40)</td><td><strong>100.0%</strong> FPR (MadEvolve Sec. 7)</td><td><strong>3.0%–5.4%</strong> FPR across t<sub>2.5</sub>…Gaussian</td><td>500 MC Replicates</td></tr>
+      <tr><td><strong>Theorem 3 — Minimax SIPS<sub>∞</sub><sup>evo</sup></strong> (400 adversarial cheats)</td><td>70%–100% linear blindness</td><td><strong>100.0%</strong> veto · <strong>0.0%</strong> false reject</td><td>400 Mutants + Lean 4</td></tr>
+      <tr><td><strong>Theorem 4 — Overfitting Cliff G*</strong> (Student-t<sub>3.5</sub>)</td><td>1.50 final OOS (-39.3% crash)</td><td><strong>2.10</strong> OOS · <strong>-72.6%</strong> spend (<strong>5.11×</strong> ROI)</td><td>80 Replicates</td></tr>
+      <tr><td><strong>Numerai v5.2 Competition-to-Live</strong> (15 unseen worlds)</td><td>+1.311 Live Sharpe · 0.390 exp.</td><td><strong>+1.660</strong> Live Sharpe (<strong>80%</strong> win) · <strong>0.101</strong> exp. (-74%)</td><td>15 Independent Seeds</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Lean 4 Machine-Checked Algebraic Cores of Theorems 1 &amp; 3 (0 sorry, Dual-Agent Audited)</h2>
+  <p>
+    File: <a href="https://github.com/fabien-pierret/evolveguard/blob/main/lean/EvolveGuardCore.lean"><code>lean/EvolveGuardCore.lean</code></a> (Lean <code>v4.36.0</code>, standard kernel axioms only, audited by 2 independent agents in <a href="https://github.com/fabien-pierret/evolveguard/blob/main/lean/AUDIT_REPORT_2_AGENTS.md"><code>AUDIT_REPORT_2_AGENTS.md</code></a>). Verifies the deterministic rational algebraic cores over ℚ (transferring verbatim to ℝ) of Theorems 1 &amp; 3; probabilistic, heavy-tail (Theorem 2), and stopping (Theorem 4) results are proved analytically in the PDF and verified in <code>sim/</code>.
+  </p>
+  <pre>lean lean/EvolveGuardCore.lean
+# 14 machine-checked declarations (axioms: [propext, Classical.choice, Quot.sound] only):
+# - ratchet_exact_contraction &amp; ratchet_g_step_induction &amp; ratchet_monotone_and_bounded
+# - optimal_angle_dominates_any_step &amp; optimal_angle_equality_iff &amp; optimal_angle_attains_bound
+# - zCapSq_denom_pos &amp; slepian_reversal_strictly_increasing &amp; slepian_reversal_nonvacuous_witness
+# - linear_evaluator_minimax_blindness &amp; linear_blind_where_sips_vetoes &amp; sips_infinity_blocks_every_single_mode_cheat</pre>
+
+  <h2>3. Key 300-DPI Verification Figures</h2>
+  <div class="fig-grid">
+    <div class="fig-card">
+      <img src="./figures/fig1_slepian_reversal_and_ratchet_law.png" alt="Theorem 1 Genealogical Ratchet and Slepian Reversal" />
+      <p><strong>Figure 1:</strong> Exact match between Theorem 1 closed-form law and Monte Carlo (0.08% error at N=1,000) and direct 18.92× Slepian Reversal as parent-child correlation ρ → 0.98.</p>
+    </div>
+    <div class="fig-card">
+      <img src="./figures/fig2_heavy_tail_single_big_jump_and_fpr_collapse.png" alt="Theorem 2 Heavy-Tail Single-Big-Jump and Static DSR Collapse" />
+      <p><strong>Figure 2:</strong> Naive static DSR(N) suffers 100.0% FPR collapse across all tail regimes; EvolveGuard Heavy-Tail Q-DSR<sub>ν</sub><sup>evo</sup> restores strict α = 5% control (3.0%–5.4%).</p>
+    </div>
+    <div class="fig-card">
+      <img src="./figures/fig3_swarmevolve_velocity_and_overfitting_cliff.png" alt="SwarmEvolve Velocity and Overfitting Cliff" />
+      <p><strong>Figure 3:</strong> SwarmEvolve latent KV-cache velocity (λ ≤ 200) and Theorem 4 Optimal Stopping G* saving 72.6% compute while elevating live OOS Sharpe by +40.0%.</p>
+    </div>
+    <div class="fig-card">
+      <img src="./figures/fig5_numerai_competition_to_live.png" alt="Numerai v5.2 Competition-to-Live Benchmark" />
+      <p><strong>Figure 5:</strong> 15-seed Numerai v5.2 strictly unseen live holdout: +1.660 vs +1.311 Live CORR Sharpe (80% win rate) and -74.0% lower max feature exposure.</p>
+    </div>
+  </div>
+
+  <h2>4. Quickstart &amp; Citations</h2>
+  <pre>git clone https://github.com/fabien-pierret/evolveguard.git
+pip install -e ./evolveguard/evolveguard
+evolveguard audit-run --sharpe 3.2 --T 252 -G 50 -L 10 -B 16 --rho 0.90 --nu 3.0
+evolveguard numerai-run -G 12 -L 6 --submission-out ./numerai_live_verified.csv</pre>
+
+  <footer>
+    Fabien Pierret · <a href="https://orcid.org/0009-0001-1223-2170">ORCID 0009-0001-1223-2170</a> · Foundation CERN Zenodo DOIs:
+    <a href="https://zenodo.org/records/24591062">24591062</a> ·
+    <a href="https://zenodo.org/records/24591340">24591340</a> ·
+    <a href="https://zenodo.org/records/24591378">24591378</a> ·
+    <a href="https://zenodo.org/records/24591422">24591422</a> ·
+    <a href="https://audit.wallstreetdebug.com">audit.wallstreetdebug.com</a>
+  </footer>
+</div>
+</body>
+</html>

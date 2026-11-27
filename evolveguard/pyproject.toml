@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evolveguard"
+version = "0.1.0"
+description = "Certified Anti-Overfitting Evaluator for Evolutionary LLM Search (OpenEvolve, MadEvolve, SwarmEvolve, QuantEvolve) and Competition-to-Live Numerai Pipelines."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+  { name = "Fabien Pierret", email = "research@wallstreetdebug.com" }
+]
+requires-python = ">=3.10"
+keywords = [
+  "evolutionary-search",
+  "llm-agents",
+  "openevolve",
+  "madevolve",
+  "swarmevolve",
+  "backtest-overfitting",
+  "deflated-sharpe-ratio",
+  "extreme-value-theory",
+  "numerai",
+  "quantitative-finance",
+  "minimax-auditor",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Financial and Insurance Industry",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+numerai = ["pandas>=2.0", "scikit-learn>=1.3"]
+dev = ["pytest>=7.4", "matplotlib>=3.8", "pandas>=2.0", "scikit-learn>=1.3"]
+
+[project.scripts]
+evolveguard = "evolveguard.cli:main"
+
+[project.urls]
+Homepage = "https://evolve.wallstreetdebug.com"
+Repository = "https://github.com/fabien-pierret/evolveguard"
+"Prior Research (CERN Zenodo)" = "https://zenodo.org/records/24591062"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
