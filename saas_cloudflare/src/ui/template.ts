@@ -260,7 +260,7 @@ export function renderEvolveGuardHtml(props: TemplateProps): string {
 
   <footer>
     <span>Fabien Pierret · Independent Researcher · ORCID 0009-0001-1223-2170</span>
-    <span>Grounded in CERN Zenodo DOIs: 10.5281/zenodo.24591062 · 24591340 · 24591378 · 24591422</span>
+    <span>CERN Zenodo DOIs: <a href="https://zenodo.org/records/24608677" target="_blank" rel="noopener">10.5281/zenodo.24608677</a> (EvolveGuard) · 24591062 · 24591340 · 24591378 · 24591422</span>
   </footer>
 </div>
 <script type="module">${props.clientScript}</script>

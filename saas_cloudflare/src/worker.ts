@@ -34,6 +34,7 @@ const DOIS = {
   paper1_qdsr: "10.5281/zenodo.24591340",
   paper2_llm_cbd: "10.5281/zenodo.24591378",
   paper3_sips_mia: "10.5281/zenodo.24591422",
+  paper4_evolveguard: "10.5281/zenodo.24608677",
 };
 
 const SECURITY_HEADERS: Record<string, string> = {
@@ -127,7 +128,7 @@ export default {
           "> Website: https://evolve.wallstreetdebug.com",
           "> Companion Hub: https://audit.wallstreetdebug.com",
           "> GitHub (MIT): https://github.com/fabien-pierret/evolveguard",
-          "> Foundation CERN Zenodo DOIs: 10.5281/zenodo.24591062 | 10.5281/zenodo.24591340 | 10.5281/zenodo.24591378 | 10.5281/zenodo.24591422",
+          "> CERN Zenodo DOIs: 10.5281/zenodo.24608677 (EvolveGuard Preprint & Lean 4) | 10.5281/zenodo.24591062 | 10.5281/zenodo.24591340 | 10.5281/zenodo.24591378 | 10.5281/zenodo.24591422",
           "",
           "## Core Scientific Discovery (Theorems 1–4; Lean 4 Machine-Checked Algebraic Cores of Theorems 1 & 3)",
           "1. Theorem 1 (Genealogical Ratchet Law & Slepian Reversal): Under elitist MAP-Elites / LLM code-diff evolution (OpenEvolve, MadEvolve, QuantEvolve, SwarmEvolve), positive parent-child inheritance correlation rho reverses Slepian's inequality, inflating null maxima from O(sqrt(2 ln N)) to Theta(sqrt(G * c_2(lambda))) — verified to 0.08% error (12.92 vs 12.93 theory at G=100, lambda=10, d=252 vs 3.24 static; 18.92x Slepian reversal gap at rho=0.98).",

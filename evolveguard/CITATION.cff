@@ -11,6 +11,7 @@ authors:
     orcid: "https://orcid.org/0009-0001-1223-2170"
 repository-code: "https://github.com/fabien-pierret/evolveguard"
 url: "https://evolve.wallstreetdebug.com"
+doi: "10.5281/zenodo.24608677"
 references:
   - type: article
     title: "The Quantum Overfitting Amplification Theorem and Heavy-Tail Quantum-Adjusted Deflated Sharpe Ratio (Q-DSR_nu)"

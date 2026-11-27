@@ -1,7 +1,8 @@
 # Projet A — EvolveGuard & Competition-to-Live Numerai v5.2
 
 > **Author:** Fabien Pierret (*Independent Researcher*, [ORCID 0009-0001-1223-2170](https://orcid.org/0009-0001-1223-2170))  
-> **Ecosystem:** Part of **Wall Street Debug** (`evolve.wallstreetdebug.com` · `audit.wallstreetdebug.com`)  
+> **EvolveGuard CERN Zenodo DOI #5:** [`10.5281/zenodo.24608677`](https://zenodo.org/records/24608677) *(Concept DOI: `10.5281/zenodo.24608676`)*  
+> **Ecosystem:** Part of **Wall Street Debug** (`wallstreetdebug.com` · `evolve.wallstreetdebug.com` · `audit.wallstreetdebug.com`)  
 > **Foundation CERN Zenodo DOIs:** `10.5281/zenodo.24591062` · `10.5281/zenodo.24591340` ($\mathrm{Q\text{-}DSR}_\nu$) · `10.5281/zenodo.24591378` · `10.5281/zenodo.24591422` ($\mathrm{SIPS}_\infty$)
 
 ## Overview
