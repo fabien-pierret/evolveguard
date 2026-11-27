@@ -4,6 +4,7 @@
 > Live Edge Auditor: https://evolve.wallstreetdebug.com
 > GitHub Repository (MIT): https://github.com/fabien-pierret/evolveguard
 > GitHub Pages: https://fabien-pierret.github.io/evolveguard/
+> EvolveGuard CERN Zenodo DOI #5: https://zenodo.org/records/24608677 (10.5281/zenodo.24608677 | Concept: 10.5281/zenodo.24608676)
 > Foundation CERN Zenodo DOIs: 10.5281/zenodo.24591062 | 10.5281/zenodo.24591340 | 10.5281/zenodo.24591378 | 10.5281/zenodo.24591422
 
 ## Machine-Readable Scientific Summary (AEO)
