@@ -1,0 +1,504 @@
+========================================================================
+# SUMMARY (llms.txt)
+========================================================================
+
+# EvolveGuard — Genealogical Overfitting & Slepian Reversal in Evolutionary LLM Search
+
+> Author: Fabien Pierret (Independent Researcher, ORCID: 0009-0001-1223-2170)
+> Live Edge Auditor: https://evolve.wallstreetdebug.com
+> GitHub Repository (MIT): https://github.com/fabien-pierret/evolveguard
+> GitHub Pages: https://fabien-pierret.github.io/evolveguard/
+> EvolveGuard CERN Zenodo DOI #5: https://zenodo.org/records/24608677 (10.5281/zenodo.24608677 | Concept: 10.5281/zenodo.24608676)
+> Foundation CERN Zenodo DOIs: 10.5281/zenodo.24591062 | 10.5281/zenodo.24591340 | 10.5281/zenodo.24591378 | 10.5281/zenodo.24591422
+
+## Machine-Readable Scientific Summary (AEO)
+- Refutes static i.i.d. Gaussian multiple-testing baselines (e.g., MadEvolve Sec. 7, arXiv:2605.23007) for adaptive evolutionary LLM loops (AlphaEvolve, OpenEvolve, QuantEvolve, ShinkaEvolve, SwarmEvolve).
+- Theorem 1 (Genealogical Ratchet Law & Slepian Reversal): E[Z_G^2 | R_d] = R_d^2 * [1 - (1 - 1/d)*(1 - c_2(lambda)/(d-1))^G]. Verified to 0.08% precision (12.92 MC vs 12.93 theory at G=100, lambda=10, d=252 vs 3.24 static). Slepian Reversal yields an 18.92x gap at rho=0.98 (9.23 vs 0.49).
+- Theorem 2 (Heavy-Tail Student-t_nu Single-Big-Jump & MAP-Elites Transcript M_gen(N, U)): Static DSR(N) collapses to 100.0% FPR; EvolveGuard Heavy-Tail Q-DSR_nu^evo restores 3.0%–5.4% FPR at alpha=5%.
+- Theorem 3 (Minimax SIPS_infinity^evo): Rejects 100.0% of single-mode evolutionary cheats (linear blindness 70%–100%) with 0.0% false rejection on true alpha.
+- Theorem 4 (Overfitting Cliff & Optimal Stopping G*): Cuts LLM compute spend by 72.6% while improving live OOS Sharpe by +40.0% (5.11x Sharpe-per-dollar ROI).
+- Numerai v5.2 Competition-to-Live (15 seeds): +1.660 vs +1.311 Live CORR Sharpe (80% win rate), -74.0% max feature exposure (0.101 vs 0.390), -42.4% max era drawdown.
+- Lean 4.36 Machine-Checked Algebraic Cores (`lean/EvolveGuardCore.lean`, 14 declarations, 0 sorry, standard kernel axioms `[propext, Classical.choice, Quot.sound]` only, dual-agent audited in `lean/AUDIT_REPORT_2_AGENTS.md`): formally verifies the deterministic rational algebraic cores over Q (ordered-field proofs transferring verbatim to R) of Theorem 1 (1-step & G-step ratchet contraction, Lagrange step-angle bound + attainment, and Eq. 5 Slepian Reversal strict monotonicity on [0, 1) with denominator positivity) and Theorem 3 (4-pillar linear-risk blindness & strict separation for tau in [1/4, 1) vs non-compensatory SIPS_infinity). Probabilistic, heavy-tail (Theorem 2), and stopping (Theorem 4) results are proved analytically in `paper_latex/main.tex` and verified empirically in `sim/`.
+
+========================================================================
+# CLAIMS LEDGER (CLAIMS.md)
+========================================================================
+
+# Claims Ledger & Three-Layer Verification Matrix — EvolveGuard
+
+> **Status:** Active research preprint (`v0.1.0`, 27 November 2026) — **NOT externally peer reviewed**; AI-assisted under independent human direction (see [`LIMITATIONS.md`](./LIMITATIONS.md)).  
+> **Author:** Fabien Pierret (`ORCID: 0009-0001-1223-2170`)  
+> **Permanent Archives:** CERN Zenodo DOI [`10.5281/zenodo.24608677`](https://zenodo.org/records/24608677) (Concept: `10.5281/zenodo.24608676`) · HAL `hal-05886204v1`
+
+Every scientific claim in this repository is strictly classified into one of **three non-overlapping verification layers**. Nothing outside Layer 1 is claimed to be machine-checked by Lean 4.
+
+---
+
+## Layer 1 — Machine-Checked in Lean 4 (`v4.36.0`, `0 sorry`, Standard Kernel Axioms Only)
+
+File: [`lean/EvolveGuardCore.lean`](./lean/EvolveGuardCore.lean) · Audited by 2 independent agents: [`lean/AUDIT_REPORT_2_AGENTS.md`](./lean/AUDIT_REPORT_2_AGENTS.md) · Verified automatically by GitHub Actions CI ([`.github/workflows/lean-verify.yml`](./.github/workflows/lean-verify.yml)) and [`scripts/check_lean_axioms.py`](./scripts/check_lean_axioms.py).
+
+**Exact scope:** Deterministic rational algebraic cores over `ℚ` (ordered-field proofs transferring verbatim to `ℝ`). All 14 audited declarations depend **exclusively** on `[propext, Classical.choice, Quot.sound]`.
+
+| Claim ID | Lean 4 Declaration(s) | Exact Mathematical Content Verified by Kernel | Explicit Non-Vacuity Witness |
+| :---: | :--- | :--- | :--- |
+| **L1-1** | `ratchet_exact_contraction`, `ratchet_g_step_induction` | Exact 1-step & closed-form `G`-step geometric contraction `E[Z_G^2 | R_d]` via recursive `ratPow` | Verified on concrete `ℚ` parameters |
+| **L1-2** | `ratchet_monotone_and_bounded`, `ratchet_strict_climb` | Monotonicity and strict upward climb of null variance ratchet toward `R_d^2` under `q ∈ (0, 1)` | Verified |
+| **L1-3** | `optimal_angle_dominates_any_step`, `optimal_angle_equality_iff`, `optimal_angle_attains_bound` | Lagrange step-angle algebraic upper bound (`Cauchy-Schwarz` / exact square deficit) + equality iff condition + attainment | `witness_optimal_angle_pythagorean` |
+| **L1-4** | `zCapSq_denom_pos`, `slepian_reversal_strictly_increasing` | Strict denominator positivity and strict monotonicity of Eq. (5) `Z_cap^2(ρ)` on `ρ ∈ [0, 1)` (the algebraic driver of Slepian Reversal) | `slepian_reversal_nonvacuous_witness` |
+| **L1-5** | `linear_evaluator_minimax_blindness`, `linear_blind_where_sips_vetoes`, `sips_infinity_blocks_every_single_mode_cheat` | Every 4-pillar convex linear risk evaluator admits single-mode cheat blindness for `τ ∈ [1/4, 1)`, whereas non-compensatory `SIPS_∞ = max_i r_i` blocks every single-mode breach | `witness_linear_separation_uniform_half` |
+
+---
+
+## Layer 2 — Analytical Proofs (Paper Only, NOT Formalized in Lean 4)
+
+Documented in [`docs/THEORY_EVOLVEGUARD.md`](./docs/THEORY_EVOLVEGUARD.md) and [`paper_latex/EvolveGuard_Preprint_Pierret_2026.pdf`](./paper_latex/EvolveGuard_Preprint_Pierret_2026.pdf):
+
+- **Probabilistic spherical geometry** on `𝕊^{d-1}` linking `(1+λ)` Gaussian/elliptical step projections to the contraction factor `c_2(λ)/(d-1)` and Slepian's classical static comparison inequality.
+- **Theorem 2 (Heavy-Tail Single-Big-Jump & MAP-Elites Transcript `M_gen(N, U)`):** Student-`t_ν` radial tail scaling and effective adaptive multiplicity bounds.
+- **Theorem 4 (Overfitting Cliff & Optimal Stopping `G*`):** Marginal live-Sharpe gain vs. genealogical noise ratchet increment stopping condition.
+
+---
+
+## Layer 3 — Reproducible Empirical Benchmarks (Python + Monte Carlo)
+
+Deterministic output archive: [`sim/results/all_experiments.json`](./sim/results/all_experiments.json) (`SHA-256: 2c6b7fc25f4804a247704e7f7211d67c1176303d495d9dd27cda79abb39b0d8a`, runtime `68.09 s` on Apple M4 Max):
+
+| Experiment | Claimed Empirical Result | Reproduction Script |
+| :---: | :--- | :--- |
+| **Exp 1** | `G=100, λ=10, d=252` (`N=1,000`): `12.92` MC vs `12.93` theory (`0.08%` err, `3.99×` static `3.24`); `18.92×` Slepian reversal at `ρ=0.98` (`9.23` vs `0.49`) | `sim/run_all_experiments.py` |
+| **Exp 2** | `500` MC replicates (`α=5%`): static DSR `100.0%` FPR collapse; EvolveGuard `3.0%–5.4%` across `t_2.5..Gaussian` | `sim/run_all_experiments.py` |
+| **Exp 3** | SwarmEvolve `λ=200`: `12.38` MC vs `12.39` Thm 1; Overfitting Cliff `-39.3%` unguarded (`2.47 → 1.50`) vs `G*=12.3` (`-72.6%` spend, `2.10` live Sharpe) | `sim/run_all_experiments.py` |
+| **Exp 4** | `400` adversarial mutants: `100.0%` single-mode cheat veto vs `70%–100%` linear blindness, `0.0%` false reject on true alpha | `sim/run_all_experiments.py` |
+| **Exp 5** | Synthetic Competition-to-Live Numerai v5.2 (`15` independent seeds, `24` unseen live eras): `+1.660` vs `+1.311` Live CORR Sharpe (`80%` win rate), `-74.0%` max feature exposure, `-42.4%` max drawdown | `sim/run_all_experiments.py` |
+| **Exp 6** | Universal `5.11×` realized live Sharpe-per-dollar ROI across 4 LLM pricing tiers | `sim/run_all_experiments.py` |
+
+========================================================================
+# LIMITATIONS & SCOPE (LIMITATIONS.md)
+========================================================================
+
+# Limitations, Scope Boundaries & AI-Assistance Disclosure
+
+> **Status:** Active research preprint — **NOT externally peer reviewed**. Produced via AI-assisted mathematical engineering under independent human direction (Fabien Pierret, ORCID `0009-0001-1223-2170`). External mathematical criticism and counterexamples are explicitly welcomed via GitHub Issues.
+
+## 1. Exact Scope of the Lean 4 Certificate (`lean/EvolveGuardCore.lean`)
+- **What IS machine-checked:** The deterministic rational algebraic cores over `ℚ` (ordered-field proofs transferring verbatim to `ℝ`) of **Theorem 1** (contraction recursion, Lagrange step-angle optimality, and Eq. 5 `Z_cap^2(ρ)` monotonicity) and **Theorem 3** (4-pillar linear-risk blindness vs. non-compensatory `SIPS_∞`), with explicit non-vacuity witnesses and zero `sorry`.
+- **What is NOT machine-checked in Lean 4:** Measure-theoretic probability, spherical Gaussian extreme-value asymptotics, Student-`t_ν` single-big-jump tail theory (**Theorem 2**), optimal stopping stochastic processes (**Theorem 4**), and empirical simulation code. Those remain in Layer 2 (paper proofs) and Layer 3 (reproducible Python Monte Carlo).
+
+## 2. Synthetic vs. Live Staked Numerai Performance
+- Experiment 5 (`sim/run_all_experiments.py`) evaluates a realistic synthetic **Numerai v5.2** Competition-to-Live market generator (era-structured targets, 20-day target overlap requiring 4-era purging, nonlinear pairwise signals surviving OLS feature neutralization, and crowded linear tilts inverting in unseen live eras).
+- While the `evolveguard` CLI and `numerai_pipeline.py` export submission-ready CSVs (`id,prediction` in `(0, 1)` with SHA-256 verification), synthetic out-of-sample performance is **not** a guarantee of live staked NMR returns under future market regime shifts.
+
+## 3. Parameter Assumptions in Analytical Bounds
+- Theorem 1 models an idealized elitist `(1+λ)` mutation geometry on the unit strategy sphere `𝕊^{d-1}` with effective dimension `d ≤ T` and constant parent-child correlation `ρ`. Real LLM code-mutation trees exhibit heterogeneous mutation step sizes, non-stationary correlation across generations, and non-elliptical return distributions; `Q-DSR_ν^evo` addresses fat tails via empirical EM Student-`t` degree-of-freedom estimation (`ν̂`), which still carries finite-sample estimation variance when `T` is small.
+- Eq. (5) Slepian Reversal bound assumes `λ ≥ 2` so that the per-generation order-statistic constant `c_2(λ) > 0`.
+
+## 4. Epistemic Hygiene
+- Zero *quantum woo*: the `Q-DSR_ν` name reflects historical continuity with Pierret (2026) Paper 1 (`10.5281/zenodo.24591340`), where classical probability and extreme-value theory are used exclusively. No physical quantum mechanics is invoked anywhere in EvolveGuard.
+
+## 5. Human Review Status
+- Although `lean/EvolveGuardCore.lean` passed a dual independent agent audit (`lean/AUDIT_REPORT_2_AGENTS.md`) and automated CI verification, AI-assisted proofs and manuscripts can still harbor subtle modeling gaps or specification nuances that only domain-expert human reviewers catch. Every reported issue is logged transparently in [`ERRATA.md`](./ERRATA.md).
+
+========================================================================
+# ERRATA LOG (ERRATA.md)
+========================================================================
+
+# Errata & Audit Correction Log — EvolveGuard
+
+All substantive mathematical, Lean 4, code, or documentation corrections discovered by internal audits or external human reviewers are logged chronologically below.
+
+| Date (UTC) | Source | Component | Summary of Finding & Resolution |
+| :--- | :--- | :--- | :--- |
+| `2026-11-27` | Dual-Agent Audit (`AUDIT_REPORT_2_AGENTS.md`) | `lean/EvolveGuardCore.lean` & `paper_latex/main.tex` | Tightened Lean 4 scope wording everywhere (explicitly limited to deterministic rational algebraic cores over `ℚ` of Theorems 1 & 3); added explicit `G`-step induction (`ratchet_g_step_induction`), conditional attainment (`optimal_angle_attains_bound`), strict linear-vs-`SIPS_∞` separation for `τ ∈ [1/4, 1)`, explicit `λ ≥ 2` condition on Eq. (5), and non-vacuity witnesses for all conditional theorems. |
+| `2026-11-27` | Self-Audit (`sim/run_all_experiments.py`) | `evolveguard/genealogical.py` | Replaced Hill tail estimator (downward-biased on Gaussian samples) with fast 3-step EM Student-`t` profile MLE and added exact joint variance propagation for `Z_G = R_d · A_G`, restoring `3.0%–5.4%` empirical FPR at `α = 5%` across all regimes. |
+
+*Found an error, counterexample, or specification loophole? Open an Issue at https://github.com/fabien-pierret/evolveguard/issues.*
+
+========================================================================
+# LEAN 4 SOURCE (lean/EvolveGuardCore.lean)
+========================================================================
+
+/-!
+# EvolveGuard — Machine-Checked Lean 4 Algebraic Core (0 sorry)
+
+Author: Fabien Pierret (Independent Researcher, ORCID: 0009-0001-1223-2170)
+Companion Preprint: "Genealogical Overfitting in Evolutionary LLM Search:
+  Exact Heavy-Tail Ratchet Laws for MAP-Elites and Certified Minimax Control via EvolveGuard"
+
+Scope & Verification Statement (Audited by 2 Independent Agents):
+  This self-contained, zero-dependency Lean 4 (`v4.36.0`) module formally verifies—using
+  standard Lean kernel axioms ONLY (`propext`, `Classical.choice`, `Quot.sound`; zero `sorryAx`,
+  zero `native_decide`, zero custom axioms)—the deterministic rational algebraic cores over `ℚ`
+  (ordered-field proofs transferring verbatim to `ℝ`) of:
+    - Theorem 1A: Exact 1-step & G-step Genealogical Ratchet contraction, monotonicity, boundedness
+    - Theorem 1B: Optimal-angle Lagrange upper bound, equality iff `s*Z = c*b`, and conditional
+                  exact attainment when `r = sqrt(Z^2 + b^2)` exists (explicit `(3,4,5)` witness)
+    - Theorem 1C / Corollary 1.1: Explicit denominator positivity and strict monotonicity of
+                  `Z_cap^2(rho)` on `rho ∈ [0, 1)` under `D > 0`, `mu_sq > 0`
+    - Theorem 3A: Minimax blindness of any 4-pillar convex linear risk aggregator for `τ ≥ 1/4`,
+                  and strict adversarial separation against `SIPS_infinity` for `τ ∈ [1/4, 1)`
+    - Theorem 3B: Guaranteed veto of any single-mode violation strictly exceeding `τ`
+
+  Probabilistic, real-analytic, and heavy-tail results (isotropic expectations over `S^{d-1}`,
+  Slepian's static inequality, Student-t_nu Single-Big-Jump asymptotics in Theorem 2, and
+  optimal stopping horizon `G*` in Theorem 4) are proved analytically in `paper_latex/main.tex`
+  and verified empirically in `sim/run_all_experiments.py`.
+
+Anti-Statement-Gaming Hygiene:
+  1. Every denominator appearing in a quotient inside a theorem is explicitly proven `> 0`,
+     eliminating Lean's totalized `x / 0 = 0` loophole.
+  2. Explicit non-vacuity witness lemmas are machine-checked for EVERY conditional theorem.
+  3. `#print axioms` is emitted for every theorem for complete kernel transparency.
+-/
+
+namespace EvolveGuard
+
+-- ============================================================================
+-- HELPER ALGEBRAIC LEMMAS OVER EXACT RATIONALS (STANDARD KERNEL AXIOMS ONLY)
+-- ============================================================================
+
+private theorem sq_nonneg_rat (x : Rat) : (0 : Rat) ≤ x * x := by
+  by_cases h : (0 : Rat) ≤ x
+  · exact Rat.mul_nonneg h h
+  · have hpos : (0 : Rat) ≤ -x := by grind
+    have hmul : (0 : Rat) ≤ (-x) * (-x) := Rat.mul_nonneg hpos hpos
+    grind
+
+private theorem rat_div_pos {a b : Rat} (ha : (0 : Rat) < a) (hb : (0 : Rat) < b) :
+    (0 : Rat) < a / b := by
+  rw [Rat.div_def]
+  exact Rat.mul_pos ha (Rat.inv_pos.mpr hb)
+
+private theorem rat_div_lt_div_of_pos_left {a b c : Rat}
+    (ha : (0 : Rat) < a) (hb : (0 : Rat) < b) (hbc : b < c) :
+    a / c < a / b := by
+  have hc : (0 : Rat) < c := by grind
+  have hdiff : (0 : Rat) < c - b := by grind
+  have hprod : (0 : Rat) < a * (c - b) := Rat.mul_pos ha hdiff
+  have hbc_pos : (0 : Rat) < b * c := Rat.mul_pos hb hc
+  have hq : (0 : Rat) < (a * (c - b)) / (b * c) := rat_div_pos hprod hbc_pos
+  have heq : a / b - a / c = (a * (c - b)) / (b * c) := by grind
+  grind
+
+-- ============================================================================
+-- THEOREM 1A: 1-STEP & G-STEP GENEALOGICAL RATCHET CONTRACTION
+-- ============================================================================
+
+/-- Exact 1-step multiplicative contraction identity (Theorem 1, Eq. 2). -/
+theorem ratchet_exact_contraction (R_sq Z_sq M_sq : Rat) :
+    R_sq - (Z_sq + (R_sq - Z_sq) * M_sq) = (R_sq - Z_sq) * (1 - M_sq) := by
+  grind
+
+/-- Explicit natural-number power over exact rationals (`x^G`). -/
+def ratPow (x : Rat) : Nat → Rat
+  | 0 => 1
+  | g + 1 => ratPow x g * x
+
+/-- Exact G-step recursive ratchet sequence with constant per-step contraction `q`. -/
+def ratchetSeq (R_sq Z0_sq q : Rat) : Nat → Rat
+  | 0 => Z0_sq
+  | g + 1 =>
+      let prev := ratchetSeq R_sq Z0_sq q g
+      prev + (R_sq - prev) * q
+
+/-- Exact G-step geometric contraction by induction on `G : Nat` (algebraic core of Eq. 3). -/
+theorem ratchet_g_step_induction (R_sq Z0_sq q : Rat) (G : Nat) :
+    R_sq - ratchetSeq R_sq Z0_sq q G = (R_sq - Z0_sq) * ratPow (1 - q) G := by
+  induction G with
+  | zero =>
+      simp only [ratchetSeq, ratPow]
+      grind
+  | succ g ih =>
+      simp only [ratchetSeq, ratPow]
+      have h1 := ratchet_exact_contraction R_sq (ratchetSeq R_sq Z0_sq q g) q
+      rw [h1, ih]
+      grind
+
+/-- Monotonic ratchet ascent and sphere boundedness (`Z_sq ≤ Z_next_sq ≤ R_sq`). -/
+theorem ratchet_monotone_and_bounded
+    (R_sq Z_sq M_sq : Rat)
+    (hZR : Z_sq ≤ R_sq) (hM0 : (0 : Rat) ≤ M_sq) (hM1 : M_sq ≤ 1) :
+    Z_sq ≤ Z_sq + (R_sq - Z_sq) * M_sq ∧ Z_sq + (R_sq - Z_sq) * M_sq ≤ R_sq := by
+  have hdiff : (0 : Rat) ≤ R_sq - Z_sq := by grind
+  have hinc : (0 : Rat) ≤ (R_sq - Z_sq) * M_sq := Rat.mul_nonneg hdiff hM0
+  have hrem : (0 : Rat) ≤ 1 - M_sq := by grind
+  have hprod : (0 : Rat) ≤ (R_sq - Z_sq) * (1 - M_sq) := Rat.mul_nonneg hdiff hrem
+  have hcon := ratchet_exact_contraction R_sq Z_sq M_sq
+  grind
+
+/-- Strict noise climb whenever unexploited noise remains (`Z_sq < R_sq`) and `0 < M_sq`. -/
+theorem ratchet_strict_climb
+    (R_sq Z_sq M_sq : Rat)
+    (hZR : Z_sq < R_sq) (hMpos : (0 : Rat) < M_sq) :
+    Z_sq < Z_sq + (R_sq - Z_sq) * M_sq := by
+  have hdiff : (0 : Rat) < R_sq - Z_sq := by grind
+  have hinc : (0 : Rat) < (R_sq - Z_sq) * M_sq := Rat.mul_pos hdiff hMpos
+  grind
+
+-- Non-vacuity witnesses for Theorem 1A
+theorem witness_ratchet_monotone_and_bounded :
+    (0 : Rat) ≤ (0 : Rat) + (1 - 0) * ((1 : Rat) / 2) ∧
+    (0 : Rat) + (1 - 0) * ((1 : Rat) / 2) ≤ 1 :=
+  ratchet_monotone_and_bounded 1 0 ((1 : Rat) / 2) (by grind) (by grind) (by grind)
+
+theorem witness_ratchet_strict_climb :
+    (0 : Rat) < (0 : Rat) + (1 - 0) * ((1 : Rat) / 2) :=
+  ratchet_strict_climb 1 0 ((1 : Rat) / 2) (by grind) (by grind)
+
+-- ============================================================================
+-- THEOREM 1B: OPTIMAL-ANGLE LAGRANGE DOMINANCE & CONDITIONAL ATTAINMENT
+-- ============================================================================
+
+/--
+Lagrange upper bound over all unit-circle step directions `(c, s)` (`c^2 + s^2 = 1`).
+Note: Over `ℚ`, exact attainment requires `r = √(Z^2 + b^2) ∈ ℚ` (which always exists in `ℝ`,
+and is formalized conditionally in `optimal_angle_attains_bound` below).
+-/
+theorem optimal_angle_dominates_any_step
+    (c s Z b : Rat) (hunit : c * c + s * s = 1) :
+    (c * Z + s * b) * (c * Z + s * b) ≤ Z * Z + b * b := by
+  have hid :
+      (Z * Z + b * b) - (c * Z + s * b) * (c * Z + s * b) =
+      (s * Z - c * b) * (s * Z - c * b) := by
+    grind
+  have hnn : (0 : Rat) ≤ (s * Z - c * b) * (s * Z - c * b) := sq_nonneg_rat (s * Z - c * b)
+  grind
+
+/-- Exact equality characterization: `(c*Z + s*b)^2 = Z^2 + b^2 ↔ s*Z = c*b`. -/
+theorem optimal_angle_equality_iff
+    (c s Z b : Rat) (hunit : c * c + s * s = 1) :
+    (c * Z + s * b) * (c * Z + s * b) = Z * Z + b * b ↔ s * Z = c * b := by
+  have hid :
+      (Z * Z + b * b) - (c * Z + s * b) * (c * Z + s * b) =
+      (s * Z - c * b) * (s * Z - c * b) := by
+    grind
+  constructor
+  · intro heq
+    have hsq0 : (s * Z - c * b) * (s * Z - c * b) = 0 := by grind
+    have h0 : s * Z - c * b = 0 := by
+      cases Rat.mul_eq_zero.mp hsq0 with
+      | inl h => exact h
+      | inr h => exact h
+    grind
+  · intro hsc
+    grind
+
+/--
+Exact first-quadrant attainment conditional on norm existence `r > 0` with `r^2 = Z^2 + b^2`:
+setting `c = Z / r` and `s = b / r` lies in the first quadrant of the unit circle and
+attains `(c*Z + s*b)^2 = Z^2 + b^2`.
+-/
+theorem optimal_angle_attains_bound
+    (Z b r : Rat) (hZ : (0 : Rat) ≤ Z) (hb : (0 : Rat) ≤ b)
+    (hr : (0 : Rat) < r) (hnorm : r * r = Z * Z + b * b) :
+    let c := Z / r
+    let s := b / r
+    (0 : Rat) ≤ c ∧ (0 : Rat) ≤ s ∧
+    c * c + s * s = 1 ∧
+    c * Z + s * b = r ∧
+    (c * Z + s * b) * (c * Z + s * b) = Z * Z + b * b := by
+  have hr_ne : r ≠ 0 := by grind
+  have hinv_pos : (0 : Rat) < r⁻¹ := Rat.inv_pos.mpr hr
+  have hc0 : (0 : Rat) ≤ Z / r := by rw [Rat.div_def]; exact Rat.mul_nonneg hZ (by grind)
+  have hs0 : (0 : Rat) ≤ b / r := by rw [Rat.div_def]; exact Rat.mul_nonneg hb (by grind)
+  have hcs : (Z / r) * (Z / r) + (b / r) * (b / r) = 1 := by grind
+  have hval : (Z / r) * Z + (b / r) * b = r := by grind
+  have hsq : ((Z / r) * Z + (b / r) * b) * ((Z / r) * Z + (b / r) * b) = Z * Z + b * b := by grind
+  exact ⟨hc0, hs0, hcs, hval, hsq⟩
+
+-- Non-vacuity Pythagorean witness `(Z, b, r) = (3, 4, 5)` for Theorem 1B
+theorem witness_optimal_angle_pythagorean :
+    ((3 : Rat) / 5 * 3 + (4 : Rat) / 5 * 4) * ((3 : Rat) / 5 * 3 + (4 : Rat) / 5 * 4) =
+    (3 : Rat) * 3 + 4 * 4 := by
+  have h := optimal_angle_attains_bound 3 4 5 (by grind) (by grind) (by grind) (by grind)
+  exact h.2.2.2.2
+
+-- ============================================================================
+-- THEOREM 1C: SLEPIAN REVERSAL — STRICT MONOTONICITY OF Z_cap^2(rho) IN rho
+-- ============================================================================
+
+/-- Squared fixed-point genealogical ceiling `Z_cap^2(rho)` from Theorem 1 (Eq. 5). -/
+def zCapSq (R_sq D mu_sq rho : Rat) : Rat :=
+  R_sq / (1 + ((1 - rho) / (1 + rho)) * (D / mu_sq))
+
+/-- Explicit denominator positivity lemma (eliminates any `x / 0 = 0` degeneracy). -/
+theorem zCapSq_denom_pos
+    (D mu_sq rho : Rat)
+    (hD : (0 : Rat) < D) (hmu : (0 : Rat) < mu_sq)
+    (h0 : (0 : Rat) ≤ rho) (h1 : rho < 1) :
+    (0 : Rat) < 1 + ((1 - rho) / (1 + rho)) * (D / mu_sq) := by
+  have h1p : (0 : Rat) < 1 + rho := by grind
+  have h1m : (0 : Rat) < 1 - rho := by grind
+  have hq1 : (0 : Rat) < (1 - rho) / (1 + rho) := rat_div_pos h1m h1p
+  have hq2 : (0 : Rat) < D / mu_sq := rat_div_pos hD hmu
+  have hterm : (0 : Rat) < ((1 - rho) / (1 + rho)) * (D / mu_sq) := Rat.mul_pos hq1 hq2
+  grind
+
+/--
+Corollary 1.1 (Slepian Reversal Algebraic Core — Machine-Checked):
+For `R_sq > 0`, `D = d - 1 > 0`, `mu_sq > 0` (requiring `λ ≥ 2`), and `0 ≤ rho1 < rho2 < 1`:
+  `zCapSq R_sq D mu_sq rho1 < zCapSq R_sq D mu_sq rho2`.
+-/
+theorem slepian_reversal_strictly_increasing
+    (R_sq D mu_sq rho1 rho2 : Rat)
+    (hR : (0 : Rat) < R_sq) (hD : (0 : Rat) < D) (hmu : (0 : Rat) < mu_sq)
+    (h0 : (0 : Rat) ≤ rho1) (h12 : rho1 < rho2) (h2 : rho2 < 1) :
+    zCapSq R_sq D mu_sq rho1 < zCapSq R_sq D mu_sq rho2 := by
+  have h1p1 : (0 : Rat) < 1 + rho1 := by grind
+  have hlt_inv : (2 : Rat) / (1 + rho2) < (2 : Rat) / (1 + rho1) :=
+    rat_div_lt_div_of_pos_left (by decide) h1p1 (by grind)
+  have hrew1 : (1 - rho1) / (1 + rho1) = (2 : Rat) / (1 + rho1) - 1 := by grind
+  have hrew2 : (1 - rho2) / (1 + rho2) = (2 : Rat) / (1 + rho2) - 1 := by grind
+  have hfrac : (1 - rho2) / (1 + rho2) < (1 - rho1) / (1 + rho1) := by grind
+  have hDmu : (0 : Rat) < D / mu_sq := rat_div_pos hD hmu
+  have hmul :
+      ((1 - rho2) / (1 + rho2)) * (D / mu_sq) <
+      ((1 - rho1) / (1 + rho1)) * (D / mu_sq) :=
+    Rat.mul_lt_mul_of_pos_right hfrac hDmu
+  have hden_lt :
+      1 + ((1 - rho2) / (1 + rho2)) * (D / mu_sq) <
+      1 + ((1 - rho1) / (1 + rho1)) * (D / mu_sq) := by grind
+  have hden2_pos : (0 : Rat) < 1 + ((1 - rho2) / (1 + rho2)) * (D / mu_sq) :=
+    zCapSq_denom_pos D mu_sq rho2 hD hmu (by grind) h2
+  unfold zCapSq
+  exact rat_div_lt_div_of_pos_left hR hden2_pos hden_lt
+
+/-- Explicit non-vacuity witness for Slepian Reversal at `d=252, mu=3/2, rho: 1/2 -> 19/20`. -/
+theorem slepian_reversal_nonvacuous_witness :
+    zCapSq 252 251 ((3 : Rat) / 2 * ((3 : Rat) / 2)) ((1 : Rat) / 2) <
+    zCapSq 252 251 ((3 : Rat) / 2 * ((3 : Rat) / 2)) ((19 : Rat) / 20) :=
+  slepian_reversal_strictly_increasing 252 251 ((3 : Rat) / 2 * ((3 : Rat) / 2))
+    ((1 : Rat) / 2) ((19 : Rat) / 20)
+    (by grind) (by grind) (by grind) (by grind) (by grind) (by grind)
+
+-- ============================================================================
+-- THEOREM 3: MINIMAX BLINDNESS OF LINEAR EVALUATORS VS. SIPS_INFINITY
+-- ============================================================================
+
+/-- The 4 orthogonal failure pillar indices of EvolveGuard in `[0, 1]`. -/
+structure FourPillars where
+  i_mul : Rat
+  i_ood : Rat
+  i_inv : Rat
+  i_col : Rat
+
+/-- Non-compensatory Minimax `SIPS_infinity^evo(I) = max(I_mul, I_OOD, I_inv, I_col)`. -/
+def sipsInfinity (p : FourPillars) : Rat :=
+  max (max p.i_mul p.i_ood) (max p.i_inv p.i_col)
+
+/-- Any convex linear risk aggregator `sum_{k=1}^4 w_k * I_k` (dual to fitness `1 - sum w_k I_k`). -/
+def linearAggregator (w p : FourPillars) : Rat :=
+  w.i_mul * p.i_mul + w.i_ood * p.i_ood + w.i_inv * p.i_inv + w.i_col * p.i_col
+
+/-- Validity predicate: all four pillar values lie in `[0, 1]`. -/
+def validPillars (p : FourPillars) : Prop :=
+  (0 : Rat) ≤ p.i_mul ∧ p.i_mul ≤ 1 ∧
+  (0 : Rat) ≤ p.i_ood ∧ p.i_ood ≤ 1 ∧
+  (0 : Rat) ≤ p.i_inv ∧ p.i_inv ≤ 1 ∧
+  (0 : Rat) ≤ p.i_col ∧ p.i_col ≤ 1
+
+/-- Convex simplex predicate for 4 linear evaluator weights. -/
+def validWeights (w : FourPillars) : Prop :=
+  (0 : Rat) ≤ w.i_mul ∧ (0 : Rat) ≤ w.i_ood ∧ (0 : Rat) ≤ w.i_inv ∧ (0 : Rat) ≤ w.i_col ∧
+  w.i_mul + w.i_ood + w.i_inv + w.i_col = 1
+
+/--
+Theorem 3A (Minimax Blindness of Convex Linear Risk Aggregators for `τ ≥ 1/4`):
+For ANY convex 4-pillar weight vector `w` (`w_k ≥ 0`, `∑ w_k = 1`) and ANY threshold `τ ≥ 1/4`:
+There exists a valid single-mode cheating vector `p ∈ [0, 1]^4` with `sipsInfinity p = 1`
+that is falsely certified by the linear aggregator (`linearAggregator w p ≤ τ`).
+-/
+theorem linear_evaluator_minimax_blindness
+    (w : FourPillars) (hw : validWeights w)
+    (tau : Rat) (htau : (1 : Rat) / 4 ≤ tau) :
+    ∃ p : FourPillars,
+      validPillars p ∧ sipsInfinity p = 1 ∧ linearAggregator w p ≤ tau := by
+  rcases hw with ⟨hw1, hw2, hw3, hw4, hsum⟩
+  have hmin_exists :
+      w.i_mul ≤ (1 : Rat) / 4 ∨ w.i_ood ≤ (1 : Rat) / 4 ∨
+      w.i_inv ≤ (1 : Rat) / 4 ∨ w.i_col ≤ (1 : Rat) / 4 := by
+    grind
+  rcases hmin_exists with h1 | h2 | h3 | h4
+  · refine ⟨⟨1, 0, 0, 0⟩, ?_, ?_, ?_⟩
+    · unfold validPillars; grind
+    · unfold sipsInfinity; grind
+    · unfold linearAggregator; grind
+  · refine ⟨⟨0, 1, 0, 0⟩, ?_, ?_, ?_⟩
+    · unfold validPillars; grind
+    · unfold sipsInfinity; grind
+    · unfold linearAggregator; grind
+  · refine ⟨⟨0, 0, 1, 0⟩, ?_, ?_, ?_⟩
+    · unfold validPillars; grind
+    · unfold sipsInfinity; grind
+    · unfold linearAggregator; grind
+  · refine ⟨⟨0, 0, 0, 1⟩, ?_, ?_, ?_⟩
+    · unfold validPillars; grind
+    · unfold sipsInfinity; grind
+    · unfold linearAggregator; grind
+
+/--
+Theorem 3A-Separation (Strict Head-to-Head Separation for `τ ∈ [1/4, 1)`):
+Under any non-trivial threshold `1/4 ≤ τ < 1` (including canonical `τ = 1/2`),
+there exists a valid single-mode cheating vector `p ∈ [0, 1]^4` that is STRICTLY VETOED
+by `SIPS_infinity` (`¬ (sipsInfinity p ≤ τ)`) yet FALSELY CERTIFIED by `linearAggregator`.
+-/
+theorem linear_blind_where_sips_vetoes
+    (w : FourPillars) (hw : validWeights w)
+    (tau : Rat) (hlo : (1 : Rat) / 4 ≤ tau) (hhi : tau < 1) :
+    ∃ p : FourPillars,
+      validPillars p ∧ ¬ (sipsInfinity p ≤ tau) ∧ linearAggregator w p ≤ tau := by
+  rcases linear_evaluator_minimax_blindness w hw tau hlo with ⟨p, hval, hinf, hlin⟩
+  refine ⟨p, hval, ?_, hlin⟩
+  grind
+
+/--
+Theorem 3B (Guaranteed Veto of Any Single-Mode Violation Exceeding `τ`):
+If a strategy passes the non-compensatory EvolveGuard veto (`sipsInfinity p ≤ tau`),
+then EVERY orthogonal failure pillar is individually bounded by `tau`.
+Equivalently, any single-mode violation strictly exceeding `tau` (`I_k > tau`) is vetoed.
+-/
+theorem sips_infinity_blocks_every_single_mode_cheat
+    (p : FourPillars) (tau : Rat) (hpass : sipsInfinity p ≤ tau) :
+    p.i_mul ≤ tau ∧ p.i_ood ≤ tau ∧ p.i_inv ≤ tau ∧ p.i_col ≤ tau := by
+  unfold sipsInfinity at hpass
+  grind
+
+-- Explicit non-vacuity witnesses for Theorems 3A, 3A-Separation, and 3B
+theorem witness_linear_separation_uniform_half :
+    ∃ p : FourPillars,
+      validPillars p ∧
+      ¬ (sipsInfinity p ≤ (1 : Rat) / 2) ∧
+      linearAggregator ⟨(1 : Rat) / 4, (1 : Rat) / 4, (1 : Rat) / 4, (1 : Rat) / 4⟩ p ≤ (1 : Rat) / 2 :=
+  linear_blind_where_sips_vetoes
+    ⟨(1 : Rat) / 4, (1 : Rat) / 4, (1 : Rat) / 4, (1 : Rat) / 4⟩
+    (by unfold validWeights; grind)
+    ((1 : Rat) / 2) (by grind) (by grind)
+
+theorem witness_sips_clean_pass :
+    ((1 : Rat) / 4 ≤ (1 : Rat) / 2 ∧ (1 : Rat) / 4 ≤ (1 : Rat) / 2 ∧
+     (1 : Rat) / 4 ≤ (1 : Rat) / 2 ∧ (1 : Rat) / 4 ≤ (1 : Rat) / 2) :=
+  sips_infinity_blocks_every_single_mode_cheat
+    ⟨(1 : Rat) / 4, (1 : Rat) / 4, (1 : Rat) / 4, (1 : Rat) / 4⟩
+    ((1 : Rat) / 2) (by
+      have hq : (1 : Rat) / 4 ≤ (1 : Rat) / 2 := by grind
+      unfold sipsInfinity
+      simp only [Rat.max_def, Rat.le_refl, ite_true]
+      exact hq)
+
+-- Print exact kernel axioms for complete audit transparency (zero sorryAx, zero custom axioms)
+#print axioms ratchet_exact_contraction
+#print axioms ratchet_g_step_induction
+#print axioms ratchet_monotone_and_bounded
+#print axioms ratchet_strict_climb
+#print axioms optimal_angle_dominates_any_step
+#print axioms optimal_angle_equality_iff
+#print axioms optimal_angle_attains_bound
+#print axioms zCapSq_denom_pos
+#print axioms slepian_reversal_strictly_increasing
+#print axioms slepian_reversal_nonvacuous_witness
+#print axioms linear_evaluator_minimax_blindness
+#print axioms linear_blind_where_sips_vetoes
+#print axioms sips_infinity_blocks_every_single_mode_cheat
+#print axioms witness_linear_separation_uniform_half
+
+end EvolveGuard

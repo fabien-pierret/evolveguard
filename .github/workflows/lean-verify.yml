@@ -1,0 +1,37 @@
+name: Lean 4 & Pytest Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lean4-verify:
+    name: Lean 4 Kernel & Axiom Audit (0 sorry)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and exact Lean toolchain
+        run: |
+          TOOLCHAIN=$(cat lean/lean-toolchain | tr -d '[:space:]')
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$TOOLCHAIN"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify Lean 4.36.0 compilation and standard kernel axioms only
+        run: |
+          lean --version
+          python3 scripts/check_lean_axioms.py
+
+  python-tests:
+    name: Python Package & Numerai Pipeline Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install evolveguard and run pytest
+        run: |
+          pip install -e ./evolveguard
+          pip install pytest
+          pytest -v evolveguard/tests

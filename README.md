@@ -1,8 +1,15 @@
 # Projet A — EvolveGuard & Competition-to-Live Numerai v5.2
 
+[![Lean 4 & Pytest Verification CI](https://github.com/fabien-pierret/evolveguard/actions/workflows/lean-verify.yml/badge.svg)](https://github.com/fabien-pierret/evolveguard/actions/workflows/lean-verify.yml)
+[![CERN Zenodo DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24608677-0e6b4f)](https://zenodo.org/records/24608677)
+[![HAL Archive](https://img.shields.io/badge/HAL-hal--05886204v1-1e40af)](https://hal.science/view/index/docid/5886204)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
+> **Status:** Active research preprint (`v0.1.0`, 27 November 2026) — **NOT externally peer reviewed**; AI-assisted under human direction ([`CLAIMS.md`](./CLAIMS.md) · [`LIMITATIONS.md`](./LIMITATIONS.md) · [`ERRATA.md`](./ERRATA.md)).  
 > **Author:** Fabien Pierret (*Independent Researcher*, [ORCID 0009-0001-1223-2170](https://orcid.org/0009-0001-1223-2170))  
-> **EvolveGuard CERN Zenodo DOI #5:** [`10.5281/zenodo.24608677`](https://zenodo.org/records/24608677) *(Concept DOI: `10.5281/zenodo.24608676`)*  
-> **Ecosystem:** Part of **Wall Street Debug** (`wallstreetdebug.com` · `evolve.wallstreetdebug.com` · `audit.wallstreetdebug.com`)  
+> **EvolveGuard CERN Zenodo DOI #5:** [`10.5281/zenodo.24608677`](https://zenodo.org/records/24608677) *(Concept DOI: `10.5281/zenodo.24608676` · HAL `hal-05886204v1`)*  
+> **Cryptographic Timestamp Provenance:** [`MANIFEST.sha256`](./MANIFEST.sha256) · DigiCert RFC 3161 TSA ([`MANIFEST.sha256.tsr`](./MANIFEST.sha256.tsr)) · Bitcoin OpenTimestamps ([`MANIFEST.sha256.ots`](./MANIFEST.sha256.ots)) · Software Heritage  
+> **Ecosystem:** Part of **Wall Street Debug** (`wallstreetdebug.com` · `evolve.wallstreetdebug.com` · `audit.wallstreetdebug.com` · `proof.wallstreetdebug.com`)  
 > **Foundation CERN Zenodo DOIs:** `10.5281/zenodo.24591062` · `10.5281/zenodo.24591340` ($\mathrm{Q\text{-}DSR}_\nu$) · `10.5281/zenodo.24591378` · `10.5281/zenodo.24591422` ($\mathrm{SIPS}_\infty$)
 
 ## Overview
