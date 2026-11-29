@@ -1,7 +1,8 @@
 # EvolveGuard — Genealogical Overfitting & Slepian Reversal in Evolutionary LLM Search
 
-> Author: Fabien Pierret (Independent Researcher, ORCID: 0009-0001-1223-2170)
+> Author: Fabien Pierret (Independent Researcher, ORCID: 0009-0001-1223-2170, X: @SiliconDeskHQ https://x.com/SiliconDeskHQ)
 > Live Edge Auditor: https://evolve.wallstreetdebug.com
+> WallStreetDebug Hub: https://wallstreetdebug.com
 > GitHub Repository (MIT): https://github.com/fabien-pierret/evolveguard
 > GitHub Pages: https://fabien-pierret.github.io/evolveguard/
 > EvolveGuard CERN Zenodo DOI #5: https://zenodo.org/records/24608677 (10.5281/zenodo.24608677 | Concept: 10.5281/zenodo.24608676)

@@ -5,13 +5,13 @@
 
 export interface TemplateProps {
   appVersion: string;
+  hubUrl: string;
   auditHubUrl: string;
   stripeProUrl: string;
   stripeDeskUrl: string;
   gumroadSubscribeUrl: string;
   githubRepoUrl: string;
   orcidUrl: string;
-  clientScript: string;
 }
 
 export function renderEvolveGuardHtml(props: TemplateProps): string {
@@ -20,10 +20,23 @@ export function renderEvolveGuardHtml(props: TemplateProps): string {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>EvolveGuard — Certified Anti-Overfitting Evaluator for OpenEvolve, MadEvolve, SwarmEvolve & Numerai</title>
+<title>EvolveGuard — Certified Anti-Overfitting Evaluator for OpenEvolve, MadEvolve, SwarmEvolve &amp; Numerai</title>
 <meta name="description" content="Audit evolutionary LLM trading loops for Slepian Reversal, Heavy-Tail Q-DSR_nu, Minimax SIPS_infinity, and Optimal Stopping G*." />
+<link rel="canonical" href="https://evolve.wallstreetdebug.com/" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="alternate" type="text/plain" title="LLMs Context" href="/llms.txt" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://evolve.wallstreetdebug.com/" />
+<meta property="og:title" content="EvolveGuard — Certified Anti-Overfitting Evaluator for OpenEvolve &amp; Numerai" />
+<meta property="og:description" content="Audit evolutionary LLM trading loops for Slepian Reversal, Heavy-Tail Q-DSR_nu, Minimax SIPS_infinity, and Optimal Stopping G*." />
+<meta property="og:image" content="https://evolve.wallstreetdebug.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@SiliconDeskHQ" />
+<meta name="twitter:title" content="EvolveGuard — Certified Anti-Overfitting Evaluator for OpenEvolve &amp; Numerai" />
+<meta name="twitter:description" content="Stop evolutionary LLM search from manufacturing fake alpha. Live Slepian Reversal, Heavy-Tail Q-DSR_nu &amp; Minimax SIPS_infinity edge auditor." />
+<meta name="twitter:image" content="https://evolve.wallstreetdebug.com/og-image.png" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,7 +49,12 @@ export function renderEvolveGuardHtml(props: TemplateProps): string {
   "author": {
     "@type": "Person",
     "name": "Fabien Pierret",
-    "sameAs": "https://orcid.org/0009-0001-1223-2170"
+    "sameAs": [
+      "https://orcid.org/0009-0001-1223-2170",
+      "https://github.com/fabien-pierret",
+      "https://x.com/SiliconDeskHQ",
+      "https://wallstreetdebug.com"
+    ]
   },
   "description": "Certified anti-overfitting evaluator for evolutionary LLM search (OpenEvolve, MadEvolve, SwarmEvolve, QuantEvolve) and Numerai v5.2 pipelines, with Lean 4 machine-checked rational algebraic cores for Theorems 1 and 3."
 }
@@ -137,9 +155,11 @@ export function renderEvolveGuardHtml(props: TemplateProps): string {
       <span>Wall Street Debug</span>
     </div>
     <nav class="nav">
-      <a href="${props.auditHubUrl}" target="_blank" rel="noopener">Q-DSR / SIPS Hub</a>
+      <a href="${props.hubUrl}" target="_blank" rel="noopener">WallStreetDebug Hub</a>
+      <a href="${props.auditHubUrl}" target="_blank" rel="noopener">Q-DSR / SIPS Auditor</a>
       <a href="/api/skill/preview" target="_blank" rel="noopener">Hermes Skill</a>
-      <a href="${props.githubRepoUrl}" target="_blank" rel="noopener">GitHub / pip</a>
+      <a href="${props.githubRepoUrl}" target="_blank" rel="noopener">GitHub (MIT)</a>
+      <a href="https://x.com/SiliconDeskHQ" target="_blank" rel="noopener">@SiliconDeskHQ</a>
       <a href="${props.orcidUrl}" target="_blank" rel="noopener">ORCID · CERN DOIs</a>
     </nav>
   </header>
@@ -259,11 +279,11 @@ export function renderEvolveGuardHtml(props: TemplateProps): string {
   </section>
 
   <footer>
-    <span>Fabien Pierret · Independent Researcher · ORCID 0009-0001-1223-2170</span>
-    <span>CERN Zenodo DOIs: <a href="https://zenodo.org/records/24608677" target="_blank" rel="noopener">10.5281/zenodo.24608677</a> (EvolveGuard) · 24591062 · 24591340 · 24591378 · 24591422</span>
+    <span>Fabien Pierret · Independent Researcher · <a href="${props.orcidUrl}" target="_blank" rel="noopener">ORCID 0009-0001-1223-2170</a> · <a href="https://wallstreetdebug.com" target="_blank" rel="noopener">WallStreetDebug Hub</a> · <a href="${props.githubRepoUrl}" target="_blank" rel="noopener">GitHub</a> · <a href="https://x.com/SiliconDeskHQ" target="_blank" rel="noopener">@SiliconDeskHQ</a></span>
+    <span>CERN Zenodo DOIs: <a href="https://zenodo.org/records/24608677" target="_blank" rel="noopener">10.5281/zenodo.24608677</a> (EvolveGuard) · 24591062 · 24591340 · 24591378 · 24591422 · <a href="/llms.txt">llms.txt</a></span>
   </footer>
 </div>
-<script type="module">${props.clientScript}</script>
+<script type="module" src="/app.js"></script>
 </body>
 </html>`;
 }
